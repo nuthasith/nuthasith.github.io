@@ -1,0 +1,190 @@
+% CV of Nuthasith Gerdpratoom. Build: latexmk -pdf CV_Nuthasith_Gerdpratoom.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[sups]{XCharter}
+\usepackage[a4paper,margin=1.8cm,top=1.5cm,bottom=1.6cm]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fontawesome5}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{HTML}{1F3A5F}
+\definecolor{muted}{HTML}{555555}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\linespread{1.04}
+
+\titleformat{\section}{\large\scshape\bfseries\color{accent}}{}{0pt}{}[\vspace{1pt}\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+
+\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=2pt,parsep=0pt,label=\textbullet}
+
+% \entry{Title}{Dates}{Organisation}{Place}
+\newcommand{\entry}[4]{%
+  \textbf{#1}\hfill{\color{muted}#2}\\
+  \textit{#3}\hfill{\color{muted}\textit{#4}}\par}
+% \oneline{Title}{Dates}
+\newcommand{\oneline}[2]{\textbf{#1}\hfill{\color{muted}#2}\par}
+\newcommand{\me}{\textbf{N.~Gerdpratoom}}
+\newcommand{\gap}{\vspace{3pt}}
+
+\begin{document}
+
+%----------------------------------------------------------------- Header
+\begin{center}
+  {\fontsize{22}{26}\selectfont\bfseries\color{accent} Nuthasith Gerdpratoom}\\[3pt]
+  PhD Student in Electrical and Computer Engineering, National University of Singapore\\[4pt]
+  \small
+  \faEnvelope\ \href{mailto:nuthasith@u.nus.edu}{nuthasith@u.nus.edu} \quad
+  \faEnvelope[regular]\ \href{mailto:nuthasith.g@gmail.com}{nuthasith.g@gmail.com} \quad
+  \faPhone\ +65 8257 7736 (SG) \;|\; +66 83 036 3987 (TH)\\[2pt]
+  \faGlobe\ \href{https://nuthasith.github.io/}{nuthasith.github.io} \quad
+  \faLinkedin\ \href{https://linkedin.com/in/nuthasith-gerdpratoom/}{nuthasith-gerdpratoom} \quad
+  \faGithub\ \href{https://github.com/nat9dai}{nat9dai} \quad
+  \faGraduationCap\ \href{https://scholar.google.com/citations?user=dnLflKgAAAAJ}{Google Scholar}
+\end{center}
+
+%----------------------------------------------------------------- Research interests
+\section{Research Interests}
+Model predictive control (MPC), sampled-data and data-driven control, multi-agent systems and
+drone flocking, learning-based agile flight, and vision-based navigation for aerial robots.
+
+%----------------------------------------------------------------- Education
+\section{Education}
+\entry{PhD in Electrical and Computer Engineering}{Aug 2025 -- Present}
+      {National University of Singapore (NUS)}{Singapore}
+\begin{itemize}
+  \item NUS ASEAN Research Scholarship. GPA: 5.0/5.0.
+  \item Advisor: Asst.\ Prof.\ \href{https://sites.google.com/view/lzhao}{Lin Zhao}, CORE Lab.
+\end{itemize}
+\gap
+\entry{MEng in Electrical and Electronic Engineering}{Oct 2023 -- Sep 2025}
+      {Kyushu University}{Fukuoka, Japan}
+\begin{itemize}
+  \item Japanese Government (MEXT) Scholarship, Embassy Recommendation; offered an extension for doctoral study. GPA: 3.97/4.0.
+  \item Advisor: Assoc.\ Prof.\ \href{https://sites.google.com/site/kaoruyamamotoweb/home}{Kaoru Yamamoto}, Control \& Optimization Laboratory.
+  \item Thesis: \textit{Nonlinear Model Predictive Control: From Distributed Control to Lifted Enhancement.}
+\end{itemize}
+\gap
+\entry{BEng in Mechanical Engineering (Honours)}{Jul 2016 -- Jul 2020}
+      {Chulalongkorn University}{Bangkok, Thailand}
+\begin{itemize}
+  \item GPA: 3.53/4.0. Thesis: \textit{Computer Vision-Based UAV for Indoor Applications.}
+\end{itemize}
+
+%----------------------------------------------------------------- Publications
+\section{Publications}
+\textbf{Journal Articles}
+\begin{enumerate}[label={[J\arabic*]},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \me, A.~Rantzer, and K.~Yamamoto. ``\href{https://www.sciencedirect.com/science/article/pii/S0167691126000952}{Data-Driven Sampled-Data LQR: Certainty-Equivalence Control via Lifted Cost and Riccati Analysis}.'' \textit{Systems \& Control Letters}, vol.~213, 106435, 2026.
+  \item \me, F.~Matsuzaki, Y.~Yamamoto, and K.~Yamamoto. ``\href{https://onlinelibrary.wiley.com/doi/10.1002/rnc.70083}{Enhanced Sampled-Data Model Predictive Control via Nonlinear Lifting}.'' \textit{International Journal of Robust and Nonlinear Control}, vol.~35, no.~18, pp.~7621--7632, 2025.
+  \item \me\ and K.~Yamamoto. ``\href{https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2025.1540808/abstract}{Decentralized Nonlinear Model Predictive Control-Based Flock Navigation with Real-Time Obstacle Avoidance in Unknown Obstructed Environments}.'' \textit{Frontiers in Robotics and AI}, vol.~12, 1540808, 2025.
+\end{enumerate}
+
+\textbf{Conference Papers}
+\begin{enumerate}[label={[C\arabic*]},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item T.~Sun, B.~Wang, \me, L.~Tang, Y.~Gao, and L.~Zhao. ``\href{https://arxiv.org/abs/2508.21592}{Learning Agile Gate Traversal via Analytical Optimal Policy Gradient}.'' \textit{IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)}, 2026.
+  \item \me\ and K.~Yamamoto. ``\href{https://www.swarm-systems.org/swarm2024}{Decentralized Nonlinear MPC-Based Flock Navigation with Real-Time Obstacle Avoidance in Unknown Obstructed Environments}.'' \textit{Proc.\ 8th International Symposium on Swarm Behavior and Bio-Inspired Robotics (SWARM)}, Kyoto, Japan, 2024. \textbf{Best Poster Award Finalist.}
+\end{enumerate}
+
+\textbf{Preprints}
+\begin{enumerate}[label={[P\arabic*]},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+  \item \me, T.~Sun, Y.~Gao, and L.~Zhao. ``\href{https://arxiv.org/abs/2609.30696}{Learning Vision-Based Agile Gap Traversal: Differentiable Simulation with a Warm-Started Critic}.'' arXiv:2609.30696, 2026.
+  \item Z.~Yan, R.~Huang, S.~Wang, Y.~Wang, \me, and L.~Zhao. ``\href{https://arxiv.org/abs/2610.36968}{Omni-IGN: Onboard Image-Goal Navigation for Drones with Omnidirectional Vision}.'' arXiv:2610.36968, 2026.
+\end{enumerate}
+
+%----------------------------------------------------------------- Awards
+\section{Honors and Awards}
+\oneline{Champion, \href{https://cde.nus.edu.sg/ece/news/nus-ece-team-wins-champion-title-at-safmc-2026-high-speed-drone-flock-challenge/}{SAFMC 2026}, High-Speed Drone Flock category, Singapore}{Apr 2026}
+\oneline{NUS ASEAN Research Scholarship, National University of Singapore}{Apr 2025}
+\oneline{\href{https://www.swarm-systems.org/swarm2024/awards}{Best Poster Award Finalist}, SWARM 2024, Kyoto, Japan}{Sep 2024}
+\oneline{Japanese Government (MEXT) Scholarship, Embassy of Japan in Thailand}{Mar 2023}
+
+%----------------------------------------------------------------- Experience
+\section{Research and Professional Experience}
+\entry{Graduate Researcher, CORE Lab}{Aug 2025 -- Present}
+      {National University of Singapore}{Singapore}
+\begin{itemize}
+  \item Research on learning-based agile flight and vision-based navigation for quadrotors.
+  \item Member of the NUS ECE team that won the SAFMC 2026 High-Speed Drone Flock category.
+\end{itemize}
+\gap
+\entry{Research Student, then MEng Researcher, Control \& Optimization Laboratory}{Apr 2023 -- Sep 2025}
+      {Kyushu University}{Fukuoka, Japan}
+\begin{itemize}
+  \item Developed decentralized nonlinear MPC for rover flock navigation with real-time obstacle avoidance.
+  \item Researched on lifting-based sampled-data MPC and data-driven sampled-data LQR.
+\end{itemize}
+\gap
+\entry{Mechanical Engineer (Robotics)}{Aug 2020 -- May 2022}
+      {Obodroid Corporation Limited}{Bangkok, Thailand}
+\begin{itemize}
+  \item Designed and refined mechanical components for service robots.
+  \item Wrote motor and sensor drivers and navigation software; tested hardware and integrated complete robot systems.
+  \item Deployed and maintained robots on site at client locations.
+  \item Built a ROS motor-driver package for an autonomous guide robot deployed at Bang Sue Grand Station (2022).
+  \item Built a velocity-command regulator for a teleoperated differential-drive robot at
+        \href{https://www.obodroid.com/project/penguinn-at-miss-universe-thailand-2020/}{Miss Universe Thailand 2020}.
+\end{itemize}
+\gap
+\entry{Mechanical Engineering Intern}{Summer 2019}
+      {Bangchak Corporation Public Company Limited}{Bangkok, Thailand}
+\begin{itemize}
+  \item Evaluated vendors and estimated costs for heat-exchanger fabrication and emergency pipelines.
+  \item Performed routine maintenance of plant mechanical systems.
+\end{itemize}
+
+%----------------------------------------------------------------- Teaching
+\section{Teaching}
+\entry{Teaching Assistant}{Jan 2026 -- Present}
+      {College of Design and Engineering, National University of Singapore}{Singapore}
+\begin{itemize}
+  \item AY2026/27: EE5112 Human-Robot Interaction; CDE1302 Introduction to UAVs.
+  \item AY2025/26: CG2023 Signals and Systems; EE4308 Autonomous Robot Systems.
+\end{itemize}
+
+%----------------------------------------------------------------- Skills
+\section{Technical Skills}
+\begin{tabular}{@{}p{3.6cm}p{13.2cm}@{}}
+  \textbf{Programming}     & C/C++, Python, MATLAB \\
+  \textbf{Robotics}        & ROS, ROS~2, PX4 Autopilot, Gazebo, SITL, NVIDIA Isaac Sim, MATLAB/Simulink, Git \\
+  \textbf{Optimization \& ML} & CasADi, OpEn, JAX, PyTorch, TensorFlow \\
+  \textbf{Hardware}        & Pixhawk, Navio2, NVIDIA Jetson, Raspberry Pi, Arduino; 3D printing, laser cutting \\
+  \textbf{CAD}             & SolidWorks, Fusion 360, CATIA, AutoCAD \\
+  \textbf{Theory}          & Optimal control, MPC, nonlinear systems, multi-agent systems, reinforcement learning
+\end{tabular}
+
+%----------------------------------------------------------------- Training
+\section{Conferences, Training, and Outreach}
+\begin{itemize}
+  \item IEEE Conference on Decision and Control (CDC 2024), conference and workshops, Milan, Italy, Dec 2024.
+  \item Seminar: \textit{Cybersecurity Problems in Remote State Estimation} (Prof.\ Tongwen Chen), Kyushu University, Sep 2024.
+  \item Automotive and Advanced Transportation Engineering, Tokyo Tech, KMITL, KMUTT, and NSTDA, 2022.
+  \item Research Application for Autonomous Vehicles, NARLabs (Taiwan) and NSTDA (Thailand), 2022.
+  \item Featured in a \href{https://sentan-q.kyushu-u.ac.jp/movies/}{SENTAN-Q} training-program video with Prof.\ Kaoru Yamamoto, Kyushu University, Oct 2024.
+  \item Speaker on the MEXT Scholarship and student life, Kyushu University Virtual Graduate Study Fair, Apr 2024.
+\end{itemize}
+
+%----------------------------------------------------------------- Certifications
+\section{Selected Certifications}
+\begin{itemize}
+  \item Teaching Assistants' Programme -- Foundation (TAP-F), NUS, Sep 2025;
+        Responsible Conduct of Research, CITI Program, Oct 2025.
+  \item Deep Reinforcement Learning Course, Hugging Face, Oct 2025;
+        Fundamentals of RL and Sample-Based Learning Methods, Coursera, Jun 2025.
+  \item Machine Learning Specialization, Coursera, Feb 2023;
+        Japanese Training for Advanced Studies (JTAS), Kyushu University, Sep 2023;
+        Drone Maker Workshop, Drone Academy Thailand, Aug 2019.
+\end{itemize}
+
+%----------------------------------------------------------------- Languages
+\section{Languages}
+\textbf{Thai:} Native \quad\textbullet\quad
+\textbf{English:} Full professional (TOEFL iBT 103/120, TOEIC 930/990) \quad\textbullet\quad
+\textbf{Japanese:} Elementary
+
+\end{document}

@@ -73,3 +73,5 @@ title = 'Profile'
   - TOEFL iBT: 103/120 (R:26, L:25, S:25, W:27) (2025)
   - TOEIC: 930/990 (2022)
 - Japanese (Elementary proficiency)
+
+📄 **CV:** [Download PDF](/cv/CV_Nuthasith_Gerdpratoom.pdf)
