@@ -35,6 +35,13 @@ images = ["/logo.png"]
     Googlescholar = "user=dnLflKgAAAAJ"
     Researchgate = "Nuthasith-Gerdpratoom"
     Email = "nuthasith@u.nus.edu"
+  # Not in the theme's list; pinned simple-icons 16.x because the theme's 14.9.0 has no alphaXiv icon.
+  [params.social.Alphaxiv]
+    weight = 54.5
+    url = "https://www.alphaxiv.org/@nuthasith-gerdpratoom"
+    title = "alphaXiv"
+    [params.social.Alphaxiv.icon]
+      src = "https://cdn.jsdelivr.net/npm/simple-icons@16.38.1/icons/alphaxiv.svg"
 
 [params.footer]
     copyright = false
