@@ -1,21 +1,21 @@
 {{- /* Inline SVG so the logo follows the link color in light and dark mode */ -}}
 {{- $type := .Get "type" -}}
 {{- /* viewBox is cropped to the drawing; the stock square box makes the IEEE logo tiny.
-       No "text" means the logo already spells the name. No "viewBox" means we have no logo file. */ -}}
+       No "text" means the logo already spells the name. "file" is a logo the theme lacks (assets/icons/). */ -}}
 {{- $link := index (dict
     "arxiv" (dict "name" "arXiv" "text" "arXiv" "viewBox" "2.85 0 18.3 24")
     "ieee" (dict "name" "IEEE Xplore" "viewBox" "0 8.5 24 7")
     "elsevier" (dict "name" "Elsevier (ScienceDirect)" "text" "Elsevier" "viewBox" "0 0 24 24")
-    "frontiers" (dict "name" "Frontiers" "text" "Frontiers")
-    "ijrnc" (dict "name" "IJRNC" "text" "IJRNC")
+    "frontiers" (dict "name" "Frontiers" "file" "icons/frontiers.svg")
+    "wiley" (dict "name" "Wiley" "file" "icons/wiley.svg")
 ) $type -}}
 {{- if not $link }}{{ errorf "paper-link: unknown type %q" $type }}{{ end -}}
 <a class="paper-link paper-link-{{ $type }}" href="{{ .Get "href" }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $link.name }}" title="{{ $link.name }}">
-{{- with $link.viewBox -}}
-    {{- $svg := (resources.Get (printf "lib/simple-icons/icons/%s.svg" $type)).Content -}}
-    {{- $svg = replaceRE `<title>.*?</title>` "" $svg -}}
-    {{- replace $svg `viewBox="0 0 24 24"` (printf `viewBox="%s" aria-hidden="true"` .) | safeHTML -}}
-{{- end -}}
+{{- $path := $link.file | default (printf "lib/simple-icons/icons/%s.svg" $type) -}}
+{{- $svg := (resources.Get $path).Content -}}
+{{- $svg = replaceRE `<title>.*?</title>|<!--.*?-->` "" $svg -}}
+{{- with $link.viewBox }}{{ $svg = replace $svg `viewBox="0 0 24 24"` (printf `viewBox="%s"` .) }}{{ end -}}
+{{- replace $svg "<svg " `<svg aria-hidden="true" ` | safeHTML -}}
 {{- with $link.text }}<span>{{ . }}</span>{{ end -}}
 </a>
 {{- /**/ -}}

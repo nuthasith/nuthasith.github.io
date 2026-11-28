@@ -35,6 +35,10 @@ images = ["/logo.png"]
     Googlescholar = "user=dnLflKgAAAAJ"
     Researchgate = "Nuthasith-Gerdpratoom"
     Email = "nuthasith@u.nus.edu"
+  # Weight above Email (99) puts ORCID at the right end.
+  [params.social.Orcid]
+    id = "0009-0009-2139-9077"
+    weight = 100
   # Not in the theme's list; pinned simple-icons 16.x because the theme's 14.9.0 has no alphaXiv icon.
   [params.social.Alphaxiv]
     weight = 54.5

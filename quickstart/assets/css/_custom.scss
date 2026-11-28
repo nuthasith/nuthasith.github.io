@@ -444,6 +444,16 @@ footer.footer {
     aspect-ratio: 1;
   }
 
+  &.paper-link-wiley svg {
+    height: .9em;
+    aspect-ratio: 680 / 144;
+  }
+
+  &.paper-link-frontiers svg {
+    height: 1.6em;
+    aspect-ratio: 61.38 / 17.56;
+  }
+
   &.paper-link-ieee svg {
     height: .9em;
     aspect-ratio: 24 / 7;

@@ -8,7 +8,7 @@ title = 'Publications'
 
 # Journal Papers
 - **Nuthasith Gerdpratoom**, Anders Rantzer, and Kaoru Yamamoto. "Data-Driven Sampled-Data LQR: Certainty-Equivalence Control via Lifted Cost and Riccati Analysis." *Systems & Control Letters*, 213:106435, 2026. {{< paper-link type="elsevier" href="https://www.sciencedirect.com/science/article/pii/S0167691126000952" >}}
-- **Nuthasith Gerdpratoom**, Fumiya Matsuzaki, Yutaka Yamamoto, and Kaoru Yamamoto. "Enhanced Sampled-Data Model Predictive Control via Nonlinear Lifting." *International Journal of Robust and Nonlinear Control*, vol. 35, no. 18, pp. 7621–7632, 2025. {{< paper-link type="ijrnc" href="https://onlinelibrary.wiley.com/doi/10.1002/rnc.70083" >}}
+- **Nuthasith Gerdpratoom**, Fumiya Matsuzaki, Yutaka Yamamoto, and Kaoru Yamamoto. "Enhanced Sampled-Data Model Predictive Control via Nonlinear Lifting." *International Journal of Robust and Nonlinear Control*, vol. 35, no. 18, pp. 7621–7632, 2025. {{< paper-link type="wiley" href="https://onlinelibrary.wiley.com/doi/10.1002/rnc.70083" >}}
 - **Nuthasith Gerdpratoom** and Kaoru Yamamoto. "Decentralized Nonlinear Model Predictive Control-Based Flock Navigation with Real-Time Obstacle Avoidance in Unknown Obstructed Environments." *Frontiers in Robotics and AI*, vol. 12, Art. no. 1540808, 2025. {{< paper-link type="frontiers" href="https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2025.1540808/abstract" >}}
 
 # Conference Papers
