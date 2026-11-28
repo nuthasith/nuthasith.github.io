@@ -420,3 +420,32 @@ footer.footer {
     }
   }
 }
+
+// Publication logo links. Heights differ so the wide IEEE and tall arXiv marks look balanced.
+.page.single .content .paper-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .2em;
+  margin-left: .45em;
+  vertical-align: middle;
+  font-weight: 600;
+
+  svg {
+    display: block;
+    height: 1.15em;
+    width: auto;
+    aspect-ratio: 18.3 / 24;
+    fill: currentColor;
+  }
+
+  // Square mark, unlike the narrow arXiv one
+  &.paper-link-elsevier svg {
+    height: 1.3em;
+    aspect-ratio: 1;
+  }
+
+  &.paper-link-ieee svg {
+    height: .9em;
+    aspect-ratio: 24 / 7;
+  }
+}
