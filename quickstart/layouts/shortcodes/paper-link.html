@@ -8,6 +8,8 @@
     "elsevier" (dict "name" "Elsevier (ScienceDirect)" "text" "Elsevier" "viewBox" "0 0 24 24")
     "frontiers" (dict "name" "Frontiers" "file" "icons/frontiers.svg")
     "wiley" (dict "name" "Wiley" "file" "icons/wiley.svg")
+    "project" (dict "name" "Project page" "text" "Project" "file" "icons/globe.svg")
+    "youtube" (dict "name" "YouTube video" "text" "Video" "viewBox" "0 3.5 24 17")
 ) $type -}}
 {{- if not $link }}{{ errorf "paper-link: unknown type %q" $type }}{{ end -}}
 <a class="paper-link paper-link-{{ $type }}" href="{{ .Get "href" }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $link.name }}" title="{{ $link.name }}">

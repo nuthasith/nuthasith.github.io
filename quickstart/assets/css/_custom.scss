@@ -458,4 +458,14 @@ footer.footer {
     height: .9em;
     aspect-ratio: 24 / 7;
   }
+
+  &.paper-link-project svg {
+    height: 1.1em;
+    aspect-ratio: 1;
+  }
+
+  &.paper-link-youtube svg {
+    height: .95em;
+    aspect-ratio: 24 / 17;
+  }
 }
