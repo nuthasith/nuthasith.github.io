@@ -10,7 +10,6 @@
   --portfolio-muted: #627077;
   --portfolio-border: #dfe6e2;
   --portfolio-accent: #176b64;
-  --portfolio-soft: #edf4f0;
 }
 
 body {
@@ -25,7 +24,6 @@ body {
     --portfolio-muted: #a6b6bc;
     --portfolio-border: #35454b;
     --portfolio-accent: #84c9be;
-    --portfolio-soft: #213b3a;
     color: var(--portfolio-text);
     background: var(--portfolio-bg);
   }
@@ -39,17 +37,9 @@ body {
   background: rgba(132, 201, 190, .25);
 }
 
-body a {
+body a, body[theme=dark] a {
   color: inherit;
   transition: color .18s ease;
-
-  &:hover {
-    color: var(--portfolio-accent);
-  }
-}
-
-body[theme=dark] a {
-  color: inherit;
 
   &:hover {
     color: var(--portfolio-accent);
@@ -64,15 +54,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 #header-desktop, #header-mobile {
   background: var(--portfolio-surface);
   border-bottom: 1px solid var(--portfolio-border);
-  box-shadow: none;
 
   &:hover {
     box-shadow: none;
   }
-}
-
-[theme=dark] #header-desktop, [theme=dark] #header-mobile {
-  background: var(--portfolio-surface);
 }
 
 #header-desktop .header-wrapper {
@@ -83,10 +68,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .header-title {
     font-weight: 650;
     letter-spacing: -.025em;
-
-    a {
-      color: var(--portfolio-text);
-    }
   }
 
   .menu {
@@ -118,18 +99,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
       right: 0;
       bottom: -.65rem;
     }
-
-    .theme-switch {
-      color: var(--portfolio-muted);
-    }
   }
 }
 
 [theme=dark] #header-desktop .header-wrapper .menu {
-  .menu-item {
-    color: var(--portfolio-muted);
-  }
-
   a.active, a:hover {
     color: var(--portfolio-accent);
   }
@@ -146,10 +119,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     .header-title {
       font-weight: 650;
       letter-spacing: -.025em;
-
-      a {
-        color: var(--portfolio-text);
-      }
     }
 
     .menu-toggle span {
@@ -161,12 +130,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     background: var(--portfolio-surface);
     border-color: var(--portfolio-border);
 
-    .menu-item {
-      color: var(--portfolio-text);
-
-      &:hover {
-        color: var(--portfolio-accent);
-      }
+    .menu-item:hover {
+      color: var(--portfolio-accent);
     }
   }
 }
@@ -175,7 +140,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   background: var(--portfolio-surface);
 }
 
-.page.single:not(.projects-page) {
+.page.single {
   width: 100%;
   max-width: 860px;
   padding-bottom: 4rem;
@@ -191,7 +156,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   }
 
   .content {
-    font-size: 1rem;
     line-height: 1.75;
 
     > h1, > h2 {
@@ -204,19 +168,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
       letter-spacing: -.02em;
     }
 
-    > h1:first-child, > h2:first-child {
-      padding-top: 0;
-      margin-top: 0;
-      border-top: 0;
-    }
-
     h3, h4 {
       font-weight: 650;
       line-height: 1.45;
     }
 
-    h1 .header-mark::before, h2 .header-mark::before {
-      content: none;
+    // The theme's empty anchor before each heading would take keyboard focus.
+    .header-mark {
+      display: none;
     }
 
     a, a:hover, a strong, a:hover strong {
@@ -251,29 +210,19 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
       color: var(--portfolio-accent);
     }
 
-    ul ul {
-      padding-left: 1.25rem;
-      margin-top: .35rem;
-      color: var(--portfolio-muted);
-    }
-
     em {
       color: var(--portfolio-muted);
     }
   }
 }
 
-[theme=dark] .page.single:not(.projects-page) .content {
+[theme=dark] .page.single .content {
   a, a:hover, a strong, a:hover strong {
     color: var(--portfolio-accent);
   }
-
-  b, strong {
-    color: var(--portfolio-text);
-  }
 }
 
-.page.home:not(.projects-page) {
+.page.home {
   width: 100%;
   max-width: 960px;
   padding-bottom: 4rem;
@@ -345,21 +294,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
       }
 
       i, svg {
-        display: block;
         line-height: 1;
-      }
-
-      img {
-        height: 1.2rem;
       }
     }
   }
 }
 
 footer.footer {
-  height: auto;
   padding: 1.5rem 1rem;
-  box-sizing: border-box;
   border-top: 1px solid var(--portfolio-border);
   color: var(--portfolio-muted);
 
@@ -370,7 +312,7 @@ footer.footer {
 }
 
 @media (max-width: 680px) {
-  .page.single:not(.projects-page) {
+  .page.single {
     .single-title {
       margin-top: 2.5rem;
       margin-bottom: 2rem;
@@ -385,7 +327,7 @@ footer.footer {
     }
   }
 
-  .page.home:not(.projects-page) .home-profile {
+  .page.home .home-profile {
     margin-top: 3rem;
     padding: 0;
 
@@ -397,27 +339,8 @@ footer.footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #header-desktop, #header-mobile, .page.home:not(.projects-page) .home-avatar img {
+  #header-desktop, #header-mobile, .page.home .home-avatar img {
     transition: none;
-  }
-}
-
-// The existing education shortcode has inline flex styles and a fixed logo column.
-@media (max-width: 480px) {
-  .page.single:not(.projects-page) .content > div[style*="display:flex"] {
-    flex-direction: column;
-    gap: .85rem !important;
-    padding-bottom: 1rem;
-    border-bottom: 1px solid var(--portfolio-border);
-
-    > div:first-child {
-      width: auto !important;
-      justify-content: flex-start !important;
-    }
-
-    ul {
-      padding-left: 1.2rem;
-    }
   }
 }
 
@@ -431,9 +354,7 @@ footer.footer {
   font-weight: 600;
 
   svg {
-    display: block;
     height: 1.15em;
-    width: auto;
     aspect-ratio: 18.3 / 24;
     fill: currentColor;
   }
@@ -467,5 +388,117 @@ footer.footer {
   &.paper-link-youtube svg {
     height: .95em;
     aspect-ratio: 24 / 17;
+  }
+}
+
+// About page
+.page.single .content {
+  .about-intro { margin: 0 0 2rem; }
+
+  a.about-cv, a.about-cv:hover {
+    display: inline-block;
+    padding: .35rem 1rem;
+    border: 1px solid var(--portfolio-accent);
+    border-radius: 4px;
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  a.about-cv:hover {
+    background: var(--portfolio-accent);
+    color: var(--portfolio-surface);
+  }
+
+  .cv-entry {
+    display: flex;
+    gap: 1.25rem;
+    margin: 0 0 1.6rem;
+  }
+
+  // Fixed width, so the text of every entry starts at the same x.
+  .cv-entry-logo {
+    flex: 0 0 4.5rem;
+    display: flex;
+    justify-content: center;
+    padding-top: .2rem;
+
+    img {
+      max-width: 4.5rem;
+      max-height: 3.6rem;
+      object-fit: contain;
+    }
+  }
+
+  // Keep the indent when an entry without a logo follows one with a logo.
+  .cv-entry:not(.cv-entry-plain) + .cv-entry-plain { padding-left: 5.75rem; }
+
+  .cv-entry-body { flex: 1; min-width: 0; }
+
+  .cv-entry-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    column-gap: 1rem;
+  }
+
+  .cv-entry-title {
+    font-weight: 650;
+    line-height: 1.45;
+  }
+
+  .cv-entry-date {
+    color: var(--portfolio-muted);
+    font-size: .85rem;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cv-entry-org {
+    color: var(--portfolio-muted);
+    font-size: .92rem;
+  }
+
+  .cv-entry-details {
+    margin-top: .35rem;
+    font-size: .95rem;
+
+    ul {
+      margin: 0;
+      padding-left: 1.1rem;
+    }
+
+    li { margin: .15rem 0; }
+  }
+
+  .cv-grid ul {
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+
+    li {
+      position: relative;
+      margin: 0 0 .5rem;
+      padding-left: 10.5rem;
+    }
+
+    strong {
+      position: absolute;
+      left: 0;
+      width: 10rem;
+    }
+  }
+}
+
+@media (max-width: 560px) {
+  .page.single .content {
+    .cv-entry { gap: .9rem; }
+    .cv-entry-logo { flex-basis: 3rem; img { max-width: 3rem; max-height: 2.6rem; } }
+    .cv-entry:not(.cv-entry-plain) + .cv-entry-plain { padding-left: 3.9rem; }
+    .cv-entry-head { flex-direction: column; }
+
+    .cv-grid ul li { padding-left: 0; }
+    .cv-grid ul strong { position: static; display: block; width: auto; }
   }
 }

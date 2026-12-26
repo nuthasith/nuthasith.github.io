@@ -271,7 +271,7 @@ window.MathJax = {
 <section id="picture">
   <div class="head">
     <div class="eyebrow">The whole method</div>
-    <h2>One picture, one equation</h2>
+    <h2>One picture and one equation</h2>
   </div>
   <figure class="fig" style="margin:0">
     <div class="scroll">
@@ -413,7 +413,7 @@ window.MathJax = {
     </article>
 
     <article class="card">
-      <h3><span class="pill ink">QP</span>The referee: a quadratic program</h3>
+      <h3><span class="pill ink">QP</span>Combining the rules: a quadratic program</h3>
       <svg class="dg" viewBox="0 0 300 160" role="img" aria-label="In the plane of control inputs, circles of equal effort surround zero. One rule is a straight line; the chosen input is the point on the safe side closest to zero.">
         <defs><clipPath id="qp-clip"><rect x="20" y="10" width="270" height="140"/></clipPath></defs>
         <g clip-path="url(#qp-clip)">
@@ -463,7 +463,7 @@ window.MathJax = {
     \zeta &amp;= \tilde\zeta + \class{mx-bad}{\Delta^c_1 + \Delta^c_2\,\mu}
     \end{aligned}
     \]
-    <p class="note">Key fact: the error is always <b>offset (Δ₁) + slope × µ (Δ₂)</b>. So it shifts and tilts each rule's line, but the line stays straight. ζ = any other rule, like friction.</p>
+    <p class="note">The error is always <b>offset (Δ₁) + slope × µ (Δ₂)</b>, so it shifts and tilts each rule's line, but the line stays straight. ζ = any other rule, like friction.</p>
   </div>
 
   <figure class="fig" style="margin:0">
@@ -547,7 +547,7 @@ window.MathJax = {
     \;-\; \underbrace{l_e(x)}_{\text{fall penalty}}
     \]
     \[ \max_{\class{mx-rl}{\theta}}\ \mathbb{E}\Big[\int_0^T R\big(x(\tau),\theta\big)\,d\tau\Big], \qquad \text{robot driven by } \mu^*_\theta + w,\ \ w \sim \mathcal N(0,\sigma^2) \]
-    <p class="note">No true model needed: "measured" values come from numerical derivatives of V, B and the contact forces. Noise w makes the robot try new things.</p>
+    <p class="note">No true model is needed, because the "measured" values come from numerical derivatives of V, B and the contact forces. Noise w makes the robot try new things.</p>
   </div>
 
   <figure class="fig" style="margin:0">
@@ -753,7 +753,7 @@ window.MathJax = {
         </tbody>
       </table>
     </div>
-    <p class="cap">RL learns from data. If the starting controller dies in 0.06 s, there is almost no data.</p>
+    <p class="cap">RL learns from data, and a starting controller that falls after 0.06 s gives it almost none.</p>
   </figure>
   <ul class="limits">
     <li>Assumes the CLF built for the model is still a valid CLF for the real robot. Large errors can break this.</li>

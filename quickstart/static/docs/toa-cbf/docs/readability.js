@@ -1,4 +1,4 @@
-/* Small, offline-friendly reading helpers for all three guides. */
+/* Reading helpers for code.html and manual.html. */
 (function () {
   "use strict";
   var toc = document.querySelector("nav.toc details");
@@ -50,30 +50,6 @@
     var heading = table.previousElementSibling;
     table.setAttribute("aria-label", heading && /^H[2-4]$/.test(heading.tagName) ? heading.textContent.trim() : "Data table; scroll horizontally if needed");
   });
-
-  function targetFor(hash) {
-    if (!hash || hash === "#") return null;
-    try { return document.getElementById(decodeURIComponent(hash.slice(1))); }
-    catch (_) { return null; }
-  }
-  function reveal(target) {
-    if (!target) return false;
-    var opened = false;
-    for (var parent = target.parentElement; parent; parent = parent.parentElement) {
-      if (parent.tagName === "DETAILS" && !parent.open) { parent.open = true; opened = true; }
-    }
-    return opened;
-  }
-  function revealHash() {
-    var target = targetFor(window.location.hash);
-    if (reveal(target)) requestAnimationFrame(function () { target.scrollIntoView(); });
-  }
-  document.addEventListener("click", function (event) {
-    var link = event.target.closest("a[href^='#']");
-    if (link) reveal(targetFor(link.getAttribute("href")));
-  });
-  window.addEventListener("hashchange", revealHash);
-  revealHash();
 
   var details = Array.from(document.querySelectorAll("details.technical-detail"));
   var rail = document.querySelector("nav.toc .inner");

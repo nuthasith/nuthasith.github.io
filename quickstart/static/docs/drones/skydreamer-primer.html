@@ -175,7 +175,7 @@ window.MathJax = {
     <div class="k">World model</div>
     <div><p>A recurrent network that remembers what it has seen and predicts what comes next. In training it must also spell out the drone's true position, speed and physical parameters, so in flight it doubles as a state estimator you can read.</p></div>
     <div class="k">Vs SuperMimic</div>
-    <div><p>SuperMimic's world model is a fast, differentiable simulator that stays in the lab. SkyDreamer's world model flies on the drone as its memory and state estimate. Part 4 has the full comparison.</p></div>
+    <div><p>SuperMimic's world model is a fast, differentiable simulator used only in training. SkyDreamer's world model flies on the drone as its memory and state estimate. Part 4 has the full comparison.</p></div>
   </div>
 
   <figure>
@@ -400,7 +400,7 @@ window.MathJax = {
     </div>
     <figcaption><span class="fig-no">Fig 1.3</span>Top: the policy asks for a total thrust and three spin rates; a tuned controller converts them. Bottom: the policy writes the motor commands itself. The ESC (electronic speed controller) drives each motor and reports its speed back.</figcaption>
   </figure>
-  <p>Why bother: a motor is simpler to model than a tuned controller, so the simulator matches reality better, and the policy gets full use of the motors. The cost: the policy must learn to stabilize the drone too, and a careless one can burn out motors (Part 2 shows the fix).</p>
+  <p>Commanding the motors directly helps because a motor is simpler to model than a tuned controller, so the simulator matches reality better, and the policy gets full use of the motors. In exchange, the policy must learn to stabilize the drone too, and a careless one can burn out motors (Part 2 shows the fix).</p>
 
   <h3>The racing reward</h3>
   <figure>
@@ -457,7 +457,7 @@ window.MathJax = {
     \[ r_{\text{prog}} = \lVert p_{t-1,g}\rVert - \lVert p_{t,g}\rVert \qquad r_{\text{gate}} = 1 - \frac{\max(|y_{t,g}|,\,|z_{t,g}|)}{d_g}\ \ \text{(on crossing, else 0)} \qquad r_{\text{rate}} = \frac{e^{\min(\lVert\Omega_t\rVert_1,\,17)} - 1}{2 f_c \cdot 10^5} \]
     <p class="read">\(p_{t,g}\) = drone position relative to the next gate; \(y, z\) = sideways and vertical offset at the crossing. \(d_g = 0.8\) m. \(\lVert\Omega_t\rVert_1\) = sum of the absolute spin rates (rad/s). \(f_c = 90\) Hz. The rate penalty limits spinning, which would saturate the gyro and blur the camera.</p>
   </div>
-  <div class="ex">At 15 m/s the drone closes 0.17 m per step, so progress pays \(5 \times 0.17 = 0.83\) per step. Crossing 0.2 m off center pays \(30 \times 0.75 = 22.5\). The rate penalty is a wall: \(\lVert\Omega\rVert_1 = 10\) rad/s costs 0.001 per step, 15 rad/s costs 0.18, and at the 17 rad/s cap it costs 1.34, more than the progress reward.</div>
+  <div class="ex">At 15 m/s the drone closes 0.17 m per step, so progress pays \(5 \times 0.17 = 0.83\) per step. Crossing 0.2 m off center pays \(30 \times 0.75 = 22.5\). The rate penalty rises steeply: \(\lVert\Omega\rVert_1 = 10\) rad/s costs 0.001 per step, 15 rad/s costs 0.18, and at the 17 rad/s cap it costs 1.34, more than the progress reward.</div>
   <p>The progress reward does not prescribe a path: summed over one approach, it equals the starting distance whatever route is flown. The discount is what makes arriving sooner worth more.</p>
   <p><b>When an episode ends:</b></p>
   <ul class="tight">
@@ -472,7 +472,7 @@ window.MathJax = {
 <section class="part" id="world-models">
   <div class="eyebrow">Part 2 · World models</div>
   <h2>A world model that remembers</h2>
-  <p>If you read the SuperMimic primer: its world model predicted the next full state from the current one. That works when the robot knows its state. A racing drone does not. It sees a small, rough gate mask and must work out its position and speed over time.</p>
+  <p>In the SuperMimic primer, the world model predicted the next full state from the current one. That works when the robot knows its state. A racing drone does not. It sees a small, rough gate mask and must work out its position and speed over time.</p>
   <p>Formally this is a <b>POMDP</b> (partially observable Markov decision process): the true state \(s_t\) exists, but the agent only gets observations \(o_t\). A good policy therefore needs memory.</p>
   <div class="ex">Why one frame is not enough. At 64×64 the camera's focal length is 25 px, so a 1.5 m gate 5 m away is \(25 \times 1.5 / 5 = 7.5\) px wide. At 15 m/s the drone covers 0.17 m in one frame, and the gate grows to 7.76 px. The change, 0.26 px, is less than one pixel. Speed has to be pieced together over many frames, together with gyro and motor readings.</div>
 
@@ -557,7 +557,7 @@ window.MathJax = {
   </div>
   <div class="ex">One slot, two choices. Before the image, the predictor guesses [0.6, 0.4]. After the image, the encoder says [0.95, 0.05]. \(\mathrm{KL} = 0.95\ln\frac{0.95}{0.6} + 0.05\ln\frac{0.05}{0.4} \approx 0.33\) nats. If that were the whole code, it would sit under the 1-nat floor, and the loss would leave it alone.</div>
 
-  <h3>SkyDreamer's twist: decode the true state, not the picture</h3>
+  <h3>SkyDreamer decodes the true state, not the picture</h3>
   <p>Standard Dreamer trains the decoder to rebuild the observation, which for images is often a blur. <b>Informed Dreamer</b> (Lambrechts et al., 2024) decodes <b>privileged information</b> instead: things the simulator knows but the drone never sees. SkyDreamer decodes the full state and the drone's physical parameters. The image itself is left out of the target.</p>
 
   <figure>
@@ -797,7 +797,7 @@ window.MathJax = {
     </tbody>
   </table>
   </div>
-  <p>No accelerometer: on this drone it saturates under high g and vibration.</p>
+  <p>The accelerometer is not used, because on this drone it saturates under high g and vibration.</p>
 
   <h3>Closing the vision gap</h3>
   <p>Rendered masks are perfect. GateNet's real masks are thinner, blotchy, sometimes miss pieces and sometimes mark things that are not gates. The paper roughens the rendered masks in three ways before the world model sees them.</p>
@@ -1006,7 +1006,7 @@ window.MathJax = {
     </tbody>
   </table>
   </div>
-  <p>The pattern: parameters with a strong, direct effect on the drone's motion are estimated well; weak or single-motor effects are not. In real flights, motion-capture positions (never shown to the policy) match the decoded estimates closely, with a small horizontal offset.</p>
+  <p>Parameters with a strong, direct effect on the drone's motion are estimated well; weak or single-motor effects are not. In real flights, motion-capture positions (never shown to the policy) match the decoded estimates closely, with a small horizontal offset.</p>
   <p><b>Big track.</b> A longer track in a bigger, darker hall, with a split-S, a ladder, a dive and a hard braking turn. Five of six two-lap flights succeeded, at up to 21 m/s. The one crash used a drone whose camera angles were outside the training range. In three flights the drone audibly touched a gate and carried on.</p>
   <p><b>Emergent looking.</b> With no reward for it, the policy keeps its camera pointed at the next gate, even through the loop.</p>
   <p><b>Limits.</b> Parameter estimates drift over long flights (the model trains on 256-step sequences; flights last about 2,000 steps), and their quality varies between training runs. Decoded states jitter from step to step. False gate detections still hurt: one gate-like object in the hall had to be covered. Training takes about 50 hours, and each model is trained for one known track.</p>
@@ -1020,7 +1020,7 @@ window.MathJax = {
 
   <div class="tldr">
     <div class="k">SuperMimic</div>
-    <div><p>The world model is a <b>learned simulator</b>: fast, smooth and differentiable, so the policy learns from exact gradients through it. It never leaves the lab; the robot runs the policy alone.</p></div>
+    <div><p>The world model is a <b>learned simulator</b>: fast, smooth and differentiable, so the policy learns from exact gradients through it. The robot runs the policy alone, without the model.</p></div>
     <div class="k">SkyDreamer</div>
     <div><p>The world model is a <b>learned memory and state estimator</b>: it turns a stream of poor images into a belief about where the drone is and how it behaves. It flies on the drone; the policy reads its latent.</p></div>
   </div>
@@ -1097,7 +1097,7 @@ window.MathJax = {
       <text x="525" y="306" text-anchor="middle" class="c-priv">decoder: readable state</text>
     </svg>
     </div>
-    <figcaption><span class="fig-no">Fig 4.1</span>Same ingredients, opposite roles. SuperMimic's model is a training tool that never reaches the robot, and the policy learns through exact gradients. SkyDreamer's model is part of the flying policy: its memory is the drone's state estimate.</figcaption>
+    <figcaption><span class="fig-no">Fig 4.1</span>SuperMimic's model is a training tool that never reaches the robot, and the policy learns through exact gradients. SkyDreamer's model is part of the flying policy: its memory is the drone's state estimate.</figcaption>
   </figure>
 
   <div class="tbl">
@@ -1121,7 +1121,7 @@ window.MathJax = {
     </tbody>
   </table>
   </div>
-  <p class="meta">The compute rows are not a fair race: different tasks, robots and GPUs. They show where each paper spends its effort.</p>
+  <p class="meta">The compute rows are not directly comparable, because the tasks, robots and GPUs differ. They show where each paper spends its effort.</p>
 
   <h3>Why each design fits its problem</h3>
   <p><b>Humanoid tracking</b> has a mostly measured state, so the world model needs no memory, and the bottleneck is training cost across 129,514 clips. A smooth MLP gives exact gradients, so every imagined sample teaches more than a scored trial would.</p>

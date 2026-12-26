@@ -1,77 +1,88 @@
 +++
-date = '2025-04-02T15:12:42+09:00'
-draft = false
 title = 'Profile'
+description = 'Education, experience, teaching and skills of Nuthasith Gerdpratoom, PhD student in Electrical and Computer Engineering at NUS.'
 +++
 
-# Education
+{{< about-intro cv="/cv/CV_Nuthasith_Gerdpratoom.pdf" >}}
 
-{{< edu-entry logo="/images/logos/nus.png" degree="PhD in Electrical and Computer Engineering" >}}
-- *National University of Singapore, Singapore*
-- *NUS ASEAN Research Scholarship*
-- *Affiliation: CORE Lab*
-- *Supervisor: Assistant Professor [Lin Zhao](https://sites.google.com/view/lzhao)*
-- *August 2025 - Present*
-{{< /edu-entry >}}
+## Education
 
-{{< edu-entry logo="/images/logos/kyushu.png" degree="MEng in Electrical and Electronic Engineering" >}}
-- *Kyushu University, Fukuoka, Japan*
-- *Japanese Government (MEXT) Scholarship: Embassy Recommended*
-- *October 2023 - September 2025*
-- *Affiliation: [Control & Optimization Lab.](https://sites.google.com/view/kyamamotolab/home-english)*
-- *Supervisor: Associate Professor [Kaoru Yamamoto](https://sites.google.com/site/kaoruyamamotoweb/home)*
-- *Thesis: Nonlinear Model Predictive Control: From Distributed Control to Lifted Enhancement*
-{{< /edu-entry >}}
+{{< cv-entry logo="/images/logos/nus.png" title="PhD in Electrical and Computer Engineering" org="National University of Singapore" place="Singapore" date="Aug 2025 – Present" >}}
+- NUS ASEAN Research Scholarship
+- Advisor: Asst. Prof. [Lin Zhao](https://sites.google.com/view/lzhao), CORE Lab
+{{< /cv-entry >}}
 
-{{< edu-entry logo="/images/logos/chula.png" degree="BEng in Mechanical Engineering (Honours)" >}}
-- *Chulalongkorn University, Bangkok, Thailand*
-- *July 2016 - July 2020*
-- *Thesis: Computer Vision-based UAV for Indoor Applications*
-{{< /edu-entry >}}
+{{< cv-entry logo="/images/logos/kyushu.png" title="MEng in Electrical and Electronic Engineering" org="Kyushu University" place="Fukuoka, Japan" date="Oct 2023 – Sep 2025" >}}
+- Japanese Government (MEXT) Scholarship, Embassy Recommendation
+- Advisor: Assoc. Prof. [Kaoru Yamamoto](https://sites.google.com/site/kaoruyamamotoweb/home), [Control & Optimization Lab](https://sites.google.com/view/kyamamotolab/home-english)
+- Thesis: *Nonlinear Model Predictive Control: From Distributed Control to Lifted Enhancement*
+{{< /cv-entry >}}
 
-{{< edu-entry degree="Junior High & High School Diploma" >}}
-- *Horwang School, Bangkok, Thailand*
-- *2010 - 2016*
-{{< /edu-entry >}}
+{{< cv-entry logo="/images/logos/chula.png" title="BEng in Mechanical Engineering (Honours)" org="Chulalongkorn University" place="Bangkok, Thailand" date="Jul 2016 – Jul 2020" >}}
+- Thesis: *Computer Vision-Based UAV for Indoor Applications*
+{{< /cv-entry >}}
 
-# Work Experiences
-- Teaching Assistant (Part-time)
-  - *NUS College of Design & Engineering, Singapore*
-  - *January 2026 - Present*
-  - AY2026/2027
-    - EE5112 Human-Robot Interaction
-    - CDE1302 Introduction to UAVs
-  - AY2025/2026
-    - CG2023 Signals and Systems
-    - EE4308 Autonomous Robot Systems
-- Research Student (Full-time)
-  - *Kyushu University, Fukuoka, Japan*
-  - *April 2023 - September 2025*
-- Mechanical Engineer (Full-time)
-  - *Obodroid Corporation Limited, Bangkok, Thailand*
-  - *2020 - 2022*
-- Mechanical Engineering (Intern)
-  - *Bangchak Corporation Public Company Limited, Bangkok, Thailand*
-  - *Summer 2019*
+{{< cv-entry title="Junior High and High School Diploma" org="Horwang School" place="Bangkok, Thailand" date="2010 – 2016" />}}
 
-# Activities and Societies
-- The 17th Singapore Amazing Flying Machine Competition (SAFMC) 2026, Category: High-Speed Drone Flock, Singapore, April 2026 (Champion) [[Link](https://www.safmc.com.sg/)]
-- Participated in a discussion video recording for the SENTAN-Q Diversity and Super Global Training Program for Female and Young Faculty with Professor Kaoru Yamamoto (山本 薫), Kyushu University, October 2024. [[Link](https://sentan-q.kyushu-u.ac.jp/movies/)]
-- Presentation on MEXT Scholarship and Student Life – Virtual Graduate Study Fair, Kyushu University, April 2024. [[Link](https://www.kyushu-u.ac.jp/en/events/view/454/)]
+## Experience
 
-# Professional Training
-- The 63rd Conference on Decision and Control (CDC) 2024, Conference & Workshop – IEEE Control Systems Society, Allianz MiCo, Milan Convention Centre, Italy, Dec 2024
-- The 8th International Symposium on Swarm Behavior and Bio-Inspired Robotics – Kyoto, Japan, Sep 2024
-- Cybersecurity Problems in Remote State Estimation by Professor Tongwen Chen – Kyushu University, Sep 2024
-- Automotive and Advanced Transportation Engineering – TokyoTech, KMITL, KMUTT, and NSTDA, 2022
-- Research Application for Autonomous Vehicles – NARLabs (Republic of China) & NSTDA (Thailand), 2022
-- Drone Maker Workshop – Drone Academy Thailand, 2019
+{{< cv-entry title="Graduate Researcher" org="CORE Lab, National University of Singapore" place="Singapore" date="Aug 2025 – Present" >}}
+- Learning-based agile flight and vision-based navigation for quadrotors.
+- Member of the NUS ECE team that won the SAFMC 2026 High-Speed Drone Flock category.
+{{< /cv-entry >}}
 
-# Languages
-- Thai (Native)
-- English (Full Professional Proficiency)
-  - TOEFL iBT: 103/120 (R:26, L:25, S:25, W:27) (2025)
-  - TOEIC: 930/990 (2022)
-- Japanese (Elementary proficiency)
+{{< cv-entry title="Research Student, then MEng Researcher" org="Control & Optimization Lab, Kyushu University" place="Fukuoka, Japan" date="Apr 2023 – Sep 2025" >}}
+- Decentralized nonlinear MPC for rover flock navigation with real-time obstacle avoidance.
+- Lifting-based sampled-data MPC and data-driven sampled-data LQR.
+{{< /cv-entry >}}
 
-📄 **CV:** [Download PDF](/cv/CV_Nuthasith_Gerdpratoom.pdf)
+{{< cv-entry title="Mechanical Engineer (Robotics)" org="Obodroid Corporation Limited" place="Bangkok, Thailand" date="Aug 2020 – May 2022" >}}
+- Designed mechanical parts for service robots, wrote motor and sensor drivers, and integrated full robot systems.
+- Built a ROS motor-driver package for an autonomous guide robot at Bang Sue Grand Station (2022).
+- Deployed and maintained robots at client sites, including [Miss Universe Thailand 2020](https://www.obodroid.com/project/penguinn-at-miss-universe-thailand-2020/).
+{{< /cv-entry >}}
+
+{{< cv-entry title="Mechanical Engineering Intern" org="Bangchak Corporation Public Company Limited" place="Bangkok, Thailand" date="Summer 2019" >}}
+- Evaluated vendors and estimated costs for heat-exchanger fabrication and emergency pipelines.
+{{< /cv-entry >}}
+
+## Teaching
+
+{{< cv-entry title="Teaching Assistant" org="College of Design and Engineering, National University of Singapore" place="Singapore" date="Jan 2026 – Present" >}}
+- **AY2026/27:** EE5112 Human-Robot Interaction · CDE1302 Introduction to UAVs
+- **AY2025/26:** CG2023 Signals and Systems · EE4308 Autonomous Robot Systems
+{{< /cv-entry >}}
+
+## Skills
+
+{{< cv-grid >}}
+- **Programming** C/C++, Python, MATLAB
+- **Robotics** ROS, ROS 2, PX4, Gazebo, NVIDIA Isaac Sim, MATLAB/Simulink
+- **Optimization & ML** CasADi, OpEn, JAX, PyTorch, TensorFlow
+- **Hardware** Pixhawk, Navio2, NVIDIA Jetson, Raspberry Pi, Arduino, 3D printing, laser cutting
+- **CAD** SolidWorks, Fusion 360, CATIA, AutoCAD
+{{< /cv-grid >}}
+
+## Activities and Outreach
+
+- Champion, Singapore Amazing Flying Machine Competition (SAFMC) 2026, High-Speed Drone Flock category, Singapore, April 2026. [[Competition](https://www.safmc.com.sg/)]
+- Discussion video for the SENTAN-Q training program with Prof. Kaoru Yamamoto (山本 薫), Kyushu University, October 2024. [[Videos](https://sentan-q.kyushu-u.ac.jp/movies/)]
+- Talk on the MEXT Scholarship and student life, Kyushu University Virtual Graduate Study Fair, April 2024. [[Event page](https://www.kyushu-u.ac.jp/en/events/view/454/)]
+
+## Conferences and Training
+
+- 10th International Conference on Algorithms, Computing and Systems (ICACS 2026), oral presentation (online), Phuket, Thailand, Dec 2026. **Best Presentation Award.**
+- 63rd IEEE Conference on Decision and Control (CDC 2024), conference and workshops, Milan, Italy, Dec 2024.
+- 8th International Symposium on Swarm Behavior and Bio-Inspired Robotics (SWARM 2024), poster, Kyoto, Japan, Sep 2024.
+- Seminar: *Cybersecurity Problems in Remote State Estimation* by Prof. Tongwen Chen, Kyushu University, Sep 2024.
+- Automotive and Advanced Transportation Engineering, Tokyo Tech, KMITL, KMUTT and NSTDA, 2022.
+- Research Application for Autonomous Vehicles, NARLabs (Taiwan) and NSTDA (Thailand), 2022.
+- Drone Maker Workshop, Drone Academy Thailand, 2019.
+
+## Languages
+
+{{< cv-grid >}}
+- **Thai** Native
+- **English** Full professional proficiency · TOEFL iBT 103/120 (R26 L25 S25 W27, 2025) · TOEIC 930/990 (2022)
+- **Japanese** Elementary
+{{< /cv-grid >}}

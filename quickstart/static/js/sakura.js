@@ -1,11 +1,13 @@
-(function () {
+(() => {
   "use strict";
 
-  var SPRITE_SIZE = 96;
-  var SPRITE_SCALE = 36;
-  var SPRITE_VARIANTS = 8;
+  const SPRITE_SIZE = 96;
+  const SPRITE_SCALE = 36;
+  const SPRITE_VARIANTS = 8;
+  const MARGIN = 48;
+  const WAKE_RADIUS = 105;
 
-  var PALETTES = {
+  const PALETTES = {
     light: [
       { tip: "#fdeaf0", mid: "#f9ccd9", base: "#ee9fb7", stroke: "rgba(216, 128, 154, 0.28)" },
       { tip: "#fbe2ea", mid: "#f5c0d0", base: "#e892ad", stroke: "rgba(210, 118, 146, 0.26)" },
@@ -20,73 +22,55 @@
     ]
   };
 
-  function rand(min, max) {
-    return min + Math.random() * (max - min);
+  const rand = (min, max) => min + Math.random() * (max - min);
+  const clamp = (value, limit) => Math.max(-limit, Math.min(limit, value));
+  const isDarkTheme = () => document.body.getAttribute("theme") === "dark";
+
+  function buildSprite(colors, i) {
+    const sprite = document.createElement("canvas");
+    sprite.width = SPRITE_SIZE;
+    sprite.height = SPRITE_SIZE;
+    const ctx = sprite.getContext("2d");
+    const asym = (i % 2 === 0 ? 1 : -1) * (0.018 + (i % 3) * 0.01);
+    const notch = -0.34 - (i % 3) * 0.015;
+
+    ctx.translate(SPRITE_SIZE / 2, SPRITE_SIZE / 2);
+    ctx.scale(SPRITE_SCALE, SPRITE_SCALE);
+    ctx.beginPath();
+    ctx.moveTo(0, 0.56);
+    ctx.bezierCurveTo(0.28 + asym, 0.40, 0.50 + asym, 0.04, 0.36, -0.34);
+    ctx.bezierCurveTo(0.29, -0.51, 0.15, -0.54, 0.075, -0.47);
+    ctx.lineTo(0, notch);
+    ctx.lineTo(-0.075, -0.47);
+    ctx.bezierCurveTo(-0.15, -0.54, -0.29, -0.51, -0.36 + asym, -0.34);
+    ctx.bezierCurveTo(-0.50 + asym, 0.04, -0.28 + asym, 0.40, 0, 0.56);
+    ctx.closePath();
+
+    const gradient = ctx.createLinearGradient(0, -0.52, 0, 0.56);
+    gradient.addColorStop(0, colors.tip);
+    gradient.addColorStop(0.62, colors.mid);
+    gradient.addColorStop(1, colors.base);
+    ctx.fillStyle = gradient;
+    ctx.fill();
+    ctx.lineWidth = 1 / SPRITE_SCALE;
+    ctx.strokeStyle = colors.stroke;
+    ctx.stroke();
+    return sprite;
   }
 
-  function isDarkTheme() {
-    return document.body && document.body.getAttribute("theme") === "dark";
+  function buildSprites() {
+    const palette = dark ? PALETTES.dark : PALETTES.light;
+    return Array.from({ length: SPRITE_VARIANTS }, (_, i) => buildSprite(palette[i % palette.length], i));
   }
 
-  function buildSprites(dark) {
-    var palette = dark ? PALETTES.dark : PALETTES.light;
-    var sprites = [];
-
-    for (var i = 0; i < SPRITE_VARIANTS; i++) {
-      var off = document.createElement("canvas");
-      off.width = SPRITE_SIZE;
-      off.height = SPRITE_SIZE;
-      var octx = off.getContext("2d");
-      if (!octx) continue;
-
-      var colors = palette[i % palette.length];
-      var asym = (i % 2 === 0 ? 1 : -1) * (0.018 + (i % 3) * 0.01);
-      var notch = -0.34 - (i % 3) * 0.015;
-
-      octx.save();
-      octx.translate(SPRITE_SIZE / 2, SPRITE_SIZE / 2);
-      octx.scale(SPRITE_SCALE, SPRITE_SCALE);
-
-      octx.beginPath();
-      octx.moveTo(0, 0.56);
-      octx.bezierCurveTo(0.28 + asym, 0.40, 0.50 + asym, 0.04, 0.36, -0.34);
-      octx.bezierCurveTo(0.29, -0.51, 0.15, -0.54, 0.075, -0.47);
-      octx.lineTo(0, notch);
-      octx.lineTo(-0.075, -0.47);
-      octx.bezierCurveTo(-0.15, -0.54, -0.29, -0.51, -0.36 + asym, -0.34);
-      octx.bezierCurveTo(-0.50 + asym, 0.04, -0.28 + asym, 0.40, 0, 0.56);
-      octx.closePath();
-
-      var grad = octx.createLinearGradient(0, -0.52, 0, 0.56);
-      grad.addColorStop(0, colors.tip);
-      grad.addColorStop(0.62, colors.mid);
-      grad.addColorStop(1, colors.base);
-
-      octx.fillStyle = grad;
-      octx.fill();
-
-      octx.lineWidth = 1 / SPRITE_SCALE;
-      octx.strokeStyle = colors.stroke;
-      octx.stroke();
-
-      octx.restore();
-      sprites.push(off);
-    }
-
-    return sprites;
-  }
-
-  function createPetal(width, height, randomY) {
-    var depth = 0.28 + 0.72 * Math.pow(Math.random(), 1.35);
-    var size = 11 + depth * 12 + rand(-1.5, 1.5);
-    var margin = 48;
-
+  function createPetal(anywhere) {
+    const depth = 0.28 + 0.72 * Math.pow(Math.random(), 1.35);
     return {
-      x: rand(-margin, width + margin),
-      y: randomY ? rand(-margin, height + margin) : rand(-margin * 1.4, -14),
-      depth: depth,
-      size: size,
-      spriteIndex: Math.floor(Math.random() * SPRITE_VARIANTS),
+      x: rand(-MARGIN, width + MARGIN),
+      y: anywhere ? rand(-MARGIN, height + MARGIN) : rand(-MARGIN * 1.4, -14),
+      depth,
+      size: 11 + depth * 12 + rand(-1.5, 1.5),
+      variant: Math.floor(Math.random() * SPRITE_VARIANTS),
       vy: (22 + depth * 28) * rand(0.88, 1.12),
       windFactor: 0.65 + depth * 0.55,
       swayPhase: rand(0, Math.PI * 2),
@@ -101,237 +85,135 @@
     };
   }
 
-  function targetPetalCount(width, height) {
-    return Math.min(46, Math.max(16, Math.round((width * height) / 36000)));
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const canvas = document.createElement("canvas");
+  canvas.id = "sakura-canvas";
+  canvas.setAttribute("aria-hidden", "true");
+  document.body.prepend(canvas);
+  const ctx = canvas.getContext("2d");
+
+  let width = 0;
+  let height = 0;
+  let dark = isDarkTheme();
+  let sprites = buildSprites();
+  let petals = [];
+  let frame = 0;
+  let lastTime = 0;
+  let elapsed = 0;
+  let pointer = null;
+  let resizeTimer = 0;
+
+  function resize() {
+    // Scatter again when the width changes, or petals beyond the new edge wrap to the left all at once.
+    if (window.innerWidth !== width) petals = [];
+    width = window.innerWidth;
+    height = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const count = Math.min(46, Math.max(16, Math.round((width * height) / 36000)));
+    petals.length = Math.min(petals.length, count);
+    while (petals.length < count) petals.push(createPetal(true));
   }
 
-  function initSakura() {
-    if (!document.body) return;
+  function movePetal(p, dt, wind) {
+    p.swayPhase += p.swayFreq * dt;
+    p.rot += p.rotSpeed * dt;
+    p.tilt += p.tiltSpeed * dt;
 
-    var motionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
-    var canvas = document.getElementById("sakura-canvas");
-    if (!canvas) {
-      canvas = document.createElement("canvas");
-      canvas.id = "sakura-canvas";
-      canvas.setAttribute("aria-hidden", "true");
-      document.body.prepend(canvas);
-    }
+    const flat = Math.abs(Math.cos(p.tilt));
+    const vx = wind * p.windFactor + Math.cos(p.swayPhase) * p.swayAmp * (0.85 + 0.3 * flat) + p.vxWake;
+    const vy = p.vy * (1 - 0.26 * flat) + p.vyWake;
+    p.x += vx * dt;
+    p.y += vy * dt;
 
-    var ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    const wakeDecay = Math.exp(-dt * 3.2);
+    p.vxWake *= wakeDecay;
+    p.vyWake *= wakeDecay;
 
-    var width = window.innerWidth;
-    var height = window.innerHeight;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var dark = isDarkTheme();
-    var sprites = buildSprites(dark);
-    var petals = [];
-    var rafId = 0;
-    var lastTime = 0;
-    var elapsed = 0;
-    var running = false;
+    if (p.x > width + MARGIN) p.x = -MARGIN;
+    else if (p.x < -MARGIN) p.x = width + MARGIN;
+  }
 
-    var pointerX = 0;
-    var pointerY = 0;
-    var lastPointerX = 0;
-    var lastPointerY = 0;
-    var hasPointer = false;
+  function drawPetal(p) {
+    const cosTilt = Math.cos(p.tilt);
+    const alpha = dark ? 0.24 + p.depth * 0.28 : 0.42 + p.depth * 0.36;
+    ctx.save();
+    ctx.globalAlpha = cosTilt >= 0 ? alpha : alpha * 0.86;
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    ctx.scale(1, (cosTilt >= 0 ? 1 : -1) * (0.18 + 0.82 * Math.abs(cosTilt)));
+    ctx.drawImage(sprites[p.variant], -p.size / 2, -p.size / 2, p.size, p.size);
+    ctx.restore();
+  }
 
-    function resize() {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(1, Math.floor(width * dpr));
-      canvas.height = Math.max(1, Math.floor(height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  function step(now) {
+    const dt = Math.min((now - (lastTime || now)) / 1000, 0.05);
+    lastTime = now;
+    elapsed += dt;
+    const wind = 11 * Math.sin(elapsed * 0.17) + 6 * Math.cos(elapsed * 0.073) + 5;
 
-      var desired = targetPetalCount(width, height);
-      while (petals.length < desired) {
-        petals.push(createPetal(width, height, true));
-      }
-      if (petals.length > desired) {
-        petals.length = desired;
-      }
-    }
+    ctx.clearRect(0, 0, width, height);
+    petals.forEach((petal, i) => {
+      movePetal(petal, dt, wind);
+      if (petal.y > height + MARGIN) petals[i] = createPetal(false);
+      drawPetal(petals[i]);
+    });
+    frame = requestAnimationFrame(step);
+  }
 
-    function seed() {
-      petals = [];
-      var count = targetPetalCount(width, height);
-      for (var i = 0; i < count; i++) {
-        petals.push(createPetal(width, height, true));
-      }
-    }
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+  }
 
-    function step(now) {
-      if (!running) return;
-      if (!lastTime) lastTime = now;
-      var dt = Math.min((now - lastTime) / 1000, 0.05);
-      lastTime = now;
-      elapsed += dt;
-
-      ctx.clearRect(0, 0, width, height);
-
-      var globalWind = 11 * Math.sin(elapsed * 0.17) + 6 * Math.cos(elapsed * 0.073) + 5;
-      var wakeDecay = Math.exp(-dt * 3.2);
-      var margin = 48;
-
-      for (var i = 0; i < petals.length; i++) {
-        var p = petals[i];
-
-        p.swayPhase += p.swayFreq * dt;
-        p.rot += p.rotSpeed * dt;
-        p.tilt += p.tiltSpeed * dt;
-
-        var cosTilt = Math.cos(p.tilt);
-        var flatFactor = Math.abs(cosTilt);
-        var glideFactor = 1.0 - 0.26 * flatFactor;
-
-        var vx = globalWind * p.windFactor + Math.cos(p.swayPhase) * p.swayAmp * (0.85 + 0.3 * flatFactor) + p.vxWake;
-        var vy = p.vy * glideFactor + p.vyWake;
-
-        p.x += vx * dt;
-        p.y += vy * dt;
-
-        p.vxWake *= wakeDecay;
-        p.vyWake *= wakeDecay;
-
-        if (p.y > height + margin) {
-          var reset = createPetal(width, height, false);
-          petals[i] = reset;
-          p = reset;
-        } else {
-          if (p.x > width + margin) p.x = -margin;
-          else if (p.x < -margin) p.x = width + margin;
-        }
-
-        var sprite = sprites[p.spriteIndex];
-        if (!sprite) continue;
-
-        var sy = (cosTilt >= 0 ? 1 : -1) * (0.18 + 0.82 * flatFactor);
-        var baseAlpha = dark ? (0.24 + p.depth * 0.28) : (0.42 + p.depth * 0.36);
-        var faceAlpha = cosTilt >= 0 ? baseAlpha : baseAlpha * 0.86;
-
-        ctx.save();
-        ctx.globalAlpha = faceAlpha;
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
-        ctx.scale(1, sy);
-        ctx.drawImage(sprite, -p.size / 2, -p.size / 2, p.size, p.size);
-        ctx.restore();
-      }
-
-      rafId = window.requestAnimationFrame(step);
-    }
-
-    function start() {
-      if (running || (motionQuery && motionQuery.matches) || document.hidden) return;
-      running = true;
+  // sakura.css hides the canvas when reduced motion is on.
+  function update() {
+    if (reducedMotion.matches || document.hidden) {
+      stop();
+    } else if (!frame) {
       lastTime = 0;
       canvas.classList.add("is-ready");
-      rafId = window.requestAnimationFrame(step);
+      frame = requestAnimationFrame(step);
     }
-
-    function stop() {
-      running = false;
-      if (rafId) {
-        window.cancelAnimationFrame(rafId);
-        rafId = 0;
-      }
-    }
-
-    function handleThemeChange() {
-      var nextDark = isDarkTheme();
-      if (nextDark !== dark) {
-        dark = nextDark;
-        sprites = buildSprites(dark);
-      }
-    }
-
-    function handlePointerMove(event) {
-      if (!running || event.pointerType === "touch") return;
-      pointerX = event.clientX;
-      pointerY = event.clientY;
-      if (!hasPointer) {
-        lastPointerX = pointerX;
-        lastPointerY = pointerY;
-        hasPointer = true;
-        return;
-      }
-
-      var dx = pointerX - lastPointerX;
-      var dy = pointerY - lastPointerY;
-      lastPointerX = pointerX;
-      lastPointerY = pointerY;
-
-      var speed = Math.hypot(dx, dy);
-      if (speed < 1) return;
-
-      var clampedScale = Math.min(speed, 45) / speed;
-      var ndx = dx * clampedScale;
-      var ndy = dy * clampedScale;
-      var radius = 105;
-      var radiusSq = radius * radius;
-
-      for (var i = 0; i < petals.length; i++) {
-        var p = petals[i];
-        var px = p.x - pointerX;
-        var py = p.y - pointerY;
-        var distSq = px * px + py * py;
-        if (distSq < radiusSq) {
-          var falloff = 1 - Math.sqrt(distSq) / radius;
-          var impulse = falloff * 0.45 * p.depth;
-          p.vxWake = Math.max(-45, Math.min(45, p.vxWake + ndx * impulse));
-          p.vyWake = Math.max(-30, Math.min(30, p.vyWake + ndy * impulse * 0.6));
-        }
-      }
-    }
-
-    function handleMotionChange() {
-      if (motionQuery && motionQuery.matches) {
-        stop();
-        canvas.classList.remove("is-ready");
-        ctx.clearRect(0, 0, width, height);
-      } else {
-        if (!petals.length) seed();
-        start();
-      }
-    }
-
-    resize();
-    seed();
-
-    if (typeof MutationObserver === "function") {
-      var observer = new MutationObserver(handleThemeChange);
-      observer.observe(document.body, { attributes: true, attributeFilter: ["theme"] });
-    }
-
-    var resizeTimer = 0;
-    window.addEventListener("resize", function () {
-      window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(resize, 120);
-    }, { passive: true });
-
-    window.addEventListener("pointermove", handlePointerMove, { passive: true });
-
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) stop();
-      else start();
-    });
-
-    if (motionQuery) {
-      if (typeof motionQuery.addEventListener === "function") {
-        motionQuery.addEventListener("change", handleMotionChange);
-      } else if (typeof motionQuery.addListener === "function") {
-        motionQuery.addListener(handleMotionChange);
-      }
-    }
-
-    start();
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initSakura, { once: true });
-  } else {
-    initSakura();
+  // A moving mouse pushes nearby petals along with it.
+  function pushPetals(event) {
+    if (!frame || event.pointerType === "touch") return;
+    const last = pointer;
+    pointer = { x: event.clientX, y: event.clientY };
+    if (!last) return;
+
+    const dx = pointer.x - last.x;
+    const dy = pointer.y - last.y;
+    const speed = Math.hypot(dx, dy);
+    if (speed < 1) return;
+    const scale = Math.min(speed, 45) / speed;
+
+    for (const p of petals) {
+      const distance = Math.hypot(p.x - pointer.x, p.y - pointer.y);
+      if (distance >= WAKE_RADIUS) continue;
+      const impulse = (1 - distance / WAKE_RADIUS) * 0.45 * p.depth * scale;
+      p.vxWake = clamp(p.vxWake + dx * impulse, 45);
+      p.vyWake = clamp(p.vyWake + dy * impulse * 0.6, 30);
+    }
   }
+
+  resize();
+  update();
+
+  new MutationObserver(() => {
+    dark = isDarkTheme();
+    sprites = buildSprites();
+  }).observe(document.body, { attributes: true, attributeFilter: ["theme"] });
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 120);
+  });
+  window.addEventListener("pointermove", pushPetals, { passive: true });
+  document.addEventListener("visibilitychange", update);
+  reducedMotion.addEventListener("change", update);
 })();

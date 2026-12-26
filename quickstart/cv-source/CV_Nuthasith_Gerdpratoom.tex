@@ -3,50 +3,72 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[sups]{XCharter}
-\usepackage[a4paper,margin=1.8cm,top=1.5cm,bottom=1.6cm]{geometry}
+\usepackage[semibold]{sourcesanspro} % only for headings, dates and labels (\sffamily)
+\renewcommand{\familydefault}{\rmdefault}
+\usepackage[a4paper,margin=1.6cm,top=1.3cm,bottom=1.4cm]{geometry}
+\usepackage{microtype}
 \usepackage{xcolor}
 \usepackage{enumitem}
 \usepackage{titlesec}
+\usepackage{tabularx}
 \usepackage{fontawesome5}
 \usepackage[hidelinks]{hyperref}
 
-\definecolor{accent}{HTML}{1F3A5F}
-\definecolor{muted}{HTML}{555555}
-\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\definecolor{accent}{HTML}{176B64} % same teal as the website
+\definecolor{muted}{HTML}{5F6B70}
+\definecolor{rule}{HTML}{C9D5D0}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdftitle={CV - Nuthasith Gerdpratoom},pdfauthor={Nuthasith Gerdpratoom}}
 
-\pagestyle{plain}
+\pagestyle{empty}
 \setlength{\parindent}{0pt}
-\linespread{1.04}
+\linespread{1.02}
 
-\titleformat{\section}{\large\scshape\bfseries\color{accent}}{}{0pt}{}[\vspace{1pt}\titlerule]
-\titlespacing*{\section}{0pt}{8pt}{4pt}
+% Section: spaced sans caps in the accent color over a light rule.
+\titleformat{\section}{\sffamily\bfseries\color{accent}\large}{}{0pt}{\sectiontitle}[{\color{rule}\vspace{-3pt}\titlerule[0.6pt]}]
+\newcommand{\sectiontitle}[1]{\textls[110]{\MakeUppercase{#1}}}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
 
-\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=2pt,parsep=0pt,label=\textbullet}
+\setlist[itemize]{leftmargin=1.1em,itemsep=0.5pt,topsep=2pt,parsep=0pt,label={\color{accent}\scriptsize\textbullet}}
 
+\newcommand{\dates}[1]{{\sffamily\small\color{muted}#1}}
 % \entry{Title}{Dates}{Organisation}{Place}
 \newcommand{\entry}[4]{%
-  \textbf{#1}\hfill{\color{muted}#2}\\
-  \textit{#3}\hfill{\color{muted}\textit{#4}}\par}
-% \oneline{Title}{Dates}
-\newcommand{\oneline}[2]{\textbf{#1}\hfill{\color{muted}#2}\par}
+  {\bfseries #1}\hfill\dates{#2}\\
+  {\color{muted}\itshape #3}\hfill{\color{muted}\small #4}\par}
+% \award{Title}{Dates}
+\newcommand{\award}[2]{\item #1\hfill\dates{#2}}
 \newcommand{\me}{\textbf{N.~Gerdpratoom}}
+\newcommand{\badge}[1]{{\sffamily\small\bfseries\color{accent}\,\faAward\ #1}}
 \newcommand{\gap}{\vspace{3pt}}
+\newenvironment{pubs}[1]
+  {\begin{enumerate}[label={\sffamily\small\color{accent}[#1\arabic*]},leftmargin=2.3em,itemsep=1pt,topsep=1pt]}
+  {\end{enumerate}}
+\newcommand{\pubhead}[1]{\vspace{3pt}{\sffamily\bfseries\small\color{muted}\MakeUppercase{#1}}\par}
 
 \begin{document}
 
 %----------------------------------------------------------------- Header
-\begin{center}
-  {\fontsize{22}{26}\selectfont\bfseries\color{accent} Nuthasith Gerdpratoom}\\[3pt]
-  PhD Student in Electrical and Computer Engineering, National University of Singapore\\[4pt]
-  \small
-  \faEnvelope\ \href{mailto:nuthasith@u.nus.edu}{nuthasith@u.nus.edu} \quad
-  \faEnvelope[regular]\ \href{mailto:nuthasith.g@gmail.com}{nuthasith.g@gmail.com} \quad
-  \faPhone\ +65 8257 7736 (SG) \;|\; +66 83 036 3987 (TH)\\[2pt]
-  \faGlobe\ \href{https://nuthasith.github.io/}{nuthasith.github.io} \quad
-  \faLinkedin\ \href{https://linkedin.com/in/nuthasith-gerdpratoom/}{nuthasith-gerdpratoom} \quad
-  \faGithub\ \href{https://github.com/nat9dai}{nat9dai} \quad
-  \faGraduationCap\ \href{https://scholar.google.com/citations?user=dnLflKgAAAAJ}{Google Scholar}
-\end{center}
+\begin{minipage}[t]{0.52\textwidth}
+  \vspace{0pt}
+  {\sffamily\fontsize{24}{28}\selectfont\bfseries\color{accent}Nuthasith Gerdpratoom}\\[4pt]
+  {\large PhD Student, Electrical and Computer Engineering}\\[1pt]
+  {\color{muted}National University of Singapore}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\textwidth}
+  \vspace{2pt}
+  \raggedleft\small
+  \href{mailto:nuthasith@u.nus.edu}{nuthasith@u.nus.edu}\ \,{\color{accent}\faEnvelope}\\
+  \href{mailto:nuthasith.g@gmail.com}{nuthasith.g@gmail.com}\ \,{\color{accent}\faEnvelope[regular]}\\
+  +65 8257 7736 (SG) \textbar\ +66 83 036 3987 (TH)\ \,{\color{accent}\faPhone}\\
+  \href{https://nuthasith.github.io/}{nuthasith.github.io}\ \,{\color{accent}\faGlobe}\\
+  \href{https://linkedin.com/in/nuthasith-gerdpratoom/}{linkedin.com/in/nuthasith-gerdpratoom}\ \,{\color{accent}\faLinkedin}\\
+  \href{https://github.com/nat9dai}{github.com/nat9dai}\ \,{\color{accent}\faGithub}\ \quad
+  \href{https://scholar.google.com/citations?user=dnLflKgAAAAJ}{Google Scholar}\ \,{\color{accent}\faGraduationCap}
+\end{minipage}
+
+\vspace{4pt}
+{\color{accent}\rule{\textwidth}{1.2pt}}
 
 %----------------------------------------------------------------- Research interests
 \section{Research Interests}
@@ -65,9 +87,9 @@ drone flocking, learning-based agile flight, and vision-based navigation for aer
 \entry{MEng in Electrical and Electronic Engineering}{Oct 2023 -- Sep 2025}
       {Kyushu University}{Fukuoka, Japan}
 \begin{itemize}
-  \item Japanese Government (MEXT) Scholarship, Embassy Recommendation; offered an extension for doctoral study. GPA: 4.0/4.0.
-  \item Advisor: Assoc.\ Prof.\ \href{https://sites.google.com/site/kaoruyamamotoweb/home}{Kaoru Yamamoto}, Control \& Optimization Laboratory.
-  \item Thesis: \textit{Nonlinear Model Predictive Control: From Distributed Control to Lifted Enhancement.}
+  \item Japanese Government (MEXT) Scholarship, Embassy Recommendation; offered an extension for doctoral study.
+  \item Advisor: Assoc.\ Prof.\ \href{https://sites.google.com/site/kaoruyamamotoweb/home}{Kaoru Yamamoto}, Control \& Optimization Lab.
+  \item GPA: 4.0/4.0. Thesis: \textit{Nonlinear Model Predictive Control: From Distributed Control to Lifted Enhancement.}
 \end{itemize}
 \gap
 \entry{BEng in Mechanical Engineering (Honours)}{Jul 2016 -- Jul 2020}
@@ -76,33 +98,37 @@ drone flocking, learning-based agile flight, and vision-based navigation for aer
   \item GPA: 3.53/4.0. Thesis: \textit{Computer Vision-Based UAV for Indoor Applications.}
 \end{itemize}
 
+%----------------------------------------------------------------- Awards
+\section{Honors and Awards}
+\begin{itemize}
+  \award{\textbf{Best Presentation Award}, ICACS 2026, Phuket, Thailand}{Dec 2026}
+  \award{\textbf{Champion}, \href{https://cde.nus.edu.sg/ece/news/nus-ece-team-wins-champion-title-at-safmc-2026-high-speed-drone-flock-challenge/}{SAFMC 2026}, High-Speed Drone Flock category, Singapore}{Apr 2026}
+  \award{\textbf{NUS ASEAN Research Scholarship}, National University of Singapore}{Apr 2025}
+  \award{\textbf{\href{https://www.swarm-systems.org/swarm2024/awards}{Best Poster Award Finalist}}, SWARM 2024, Kyoto, Japan}{Sep 2024}
+  \award{\textbf{Japanese Government (MEXT) Scholarship}, Embassy of Japan in Thailand}{Mar 2023}
+\end{itemize}
+
 %----------------------------------------------------------------- Publications
 \section{Publications}
-\textbf{Journal Articles}
-\begin{enumerate}[label={[J\arabic*]},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
+\pubhead{Journal Articles}
+\begin{pubs}{J}
   \item \me, A.~Rantzer, and K.~Yamamoto. ``\href{https://www.sciencedirect.com/science/article/pii/S0167691126000952}{Data-Driven Sampled-Data LQR: Certainty-Equivalence Control via Lifted Cost and Riccati Analysis}.'' \textit{Systems \& Control Letters}, vol.~213, 106435, 2026.
   \item \me, F.~Matsuzaki, Y.~Yamamoto, and K.~Yamamoto. ``\href{https://onlinelibrary.wiley.com/doi/10.1002/rnc.70083}{Enhanced Sampled-Data Model Predictive Control via Nonlinear Lifting}.'' \textit{International Journal of Robust and Nonlinear Control}, vol.~35, no.~18, pp.~7621--7632, 2025.
   \item \me\ and K.~Yamamoto. ``\href{https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2025.1540808/abstract}{Decentralized Nonlinear Model Predictive Control-Based Flock Navigation with Real-Time Obstacle Avoidance in Unknown Obstructed Environments}.'' \textit{Frontiers in Robotics and AI}, vol.~12, 1540808, 2025.
-\end{enumerate}
+\end{pubs}
 
-\textbf{Conference Papers}
-\begin{enumerate}[label={[C\arabic*]},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
-  \item T.~Sun, B.~Wang, \me, L.~Tang, Y.~Gao, and L.~Zhao. ``\href{https://arxiv.org/abs/2508.21592}{Learning Agile Gate Traversal via Analytical Optimal Policy Gradient}.'' \textit{IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)}, 2026.
-  \item \me\ and K.~Yamamoto. ``\href{https://www.swarm-systems.org/swarm2024}{Decentralized Nonlinear MPC-Based Flock Navigation with Real-Time Obstacle Avoidance in Unknown Obstructed Environments}.'' \textit{Proc.\ 8th International Symposium on Swarm Behavior and Bio-Inspired Robotics (SWARM)}, Kyoto, Japan, 2024. \textbf{Best Poster Award Finalist.}
-\end{enumerate}
+\pubhead{Conference Papers}
+\begin{pubs}{C}
+  \item \me. ``Saturation-Aware Preview Feedforward and Nonlinear MPC for Spacecraft Reaction Rejection: A Comparative Study.'' \textit{10th International Conference on Algorithms, Computing and Systems (ICACS)}, Phuket, Thailand, 2026, to appear. \badge{Best Presentation Award}
+  \item T.~Sun, B.~Wang, \me, L.~Tang, Y.~Gao, and L.~Zhao. ``\href{https://ieeexplore.ieee.org/document/11777516}{Learning Agile Gate Traversal via Analytical Optimal Policy Gradient}.'' \textit{IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)}, Pittsburgh, PA, USA, 2026.
+  \item \me\ and K.~Yamamoto. ``\href{https://www.swarm-systems.org/swarm2024}{Decentralized Nonlinear MPC-Based Flock Navigation with Real-Time Obstacle Avoidance in Unknown Obstructed Environments}.'' \textit{8th International Symposium on Swarm Behavior and Bio-Inspired Robotics (SWARM)}, Kyoto, Japan, 2024. \badge{Best Poster Award Finalist}
+\end{pubs}
 
-\textbf{Preprints}
-\begin{enumerate}[label={[P\arabic*]},leftmargin=2.2em,itemsep=2pt,topsep=2pt]
-  \item \me, T.~Sun, Y.~Gao, and L.~Zhao. ``\href{https://arxiv.org/abs/2609.30696}{Learning Vision-Based Agile Gap Traversal: Differentiable Simulation with a Warm-Started Critic}.'' arXiv:2609.30696, 2026.
+\pubhead{Preprints}
+\begin{pubs}{P}
   \item Z.~Yan, R.~Huang, S.~Wang, Y.~Wang, \me, and L.~Zhao. ``\href{https://arxiv.org/abs/2610.36968}{Omni-IGN: Onboard Image-Goal Navigation for Drones with Omnidirectional Vision}.'' arXiv:2610.36968, 2026.
-\end{enumerate}
-
-%----------------------------------------------------------------- Awards
-\section{Honors and Awards}
-\oneline{Champion, \href{https://cde.nus.edu.sg/ece/news/nus-ece-team-wins-champion-title-at-safmc-2026-high-speed-drone-flock-challenge/}{SAFMC 2026}, High-Speed Drone Flock category, Singapore}{Apr 2026}
-\oneline{NUS ASEAN Research Scholarship, National University of Singapore}{Apr 2025}
-\oneline{\href{https://www.swarm-systems.org/swarm2024/awards}{Best Poster Award Finalist}, SWARM 2024, Kyoto, Japan}{Sep 2024}
-\oneline{Japanese Government (MEXT) Scholarship, Embassy of Japan in Thailand}{Mar 2023}
+  \item \me, T.~Sun, Y.~Gao, and L.~Zhao. ``\href{https://arxiv.org/abs/2609.30696}{Learning Vision-Based Agile Gap Traversal: Differentiable Simulation with a Warm-Started Critic}.'' arXiv:2609.30696, 2026.
+\end{pubs}
 
 %----------------------------------------------------------------- Experience
 \section{Research and Professional Experience}
@@ -113,11 +139,11 @@ drone flocking, learning-based agile flight, and vision-based navigation for aer
   \item Member of the NUS ECE team that won the SAFMC 2026 High-Speed Drone Flock category.
 \end{itemize}
 \gap
-\entry{Research Student, then MEng Researcher, Control \& Optimization Laboratory}{Apr 2023 -- Sep 2025}
+\entry{Research Student, then MEng Researcher, Control \& Optimization Lab}{Apr 2023 -- Sep 2025}
       {Kyushu University}{Fukuoka, Japan}
 \begin{itemize}
-  \item Developed decentralized nonlinear MPC for rover flock navigation with real-time obstacle avoidance.
-  \item Researched on lifting-based sampled-data MPC and data-driven sampled-data LQR.
+  \item Developed decentralized nonlinear MPC for rover flock navigation with real-time obstacle avoidance (\href{https://flocknavigation.github.io/}{project page}).
+  \item Researched lifting-based sampled-data MPC and data-driven sampled-data LQR.
 \end{itemize}
 \gap
 \entry{Mechanical Engineer (Robotics)}{Aug 2020 -- May 2022}
@@ -125,7 +151,7 @@ drone flocking, learning-based agile flight, and vision-based navigation for aer
 \begin{itemize}
   \item Designed and refined mechanical components for service robots.
   \item Wrote motor and sensor drivers and navigation software; tested hardware and integrated complete robot systems.
-  \item Deployed and maintained robots on site at client locations.
+  \item Deployed and maintained robots at client sites.
   \item Built a ROS motor-driver package for an autonomous guide robot deployed at Bang Sue Grand Station (2022).
   \item Built a velocity-command regulator for a teleoperated differential-drive robot at
         \href{https://www.obodroid.com/project/penguinn-at-miss-universe-thailand-2020/}{Miss Universe Thailand 2020}.
@@ -149,18 +175,19 @@ drone flocking, learning-based agile flight, and vision-based navigation for aer
 
 %----------------------------------------------------------------- Skills
 \section{Technical Skills}
-\begin{tabular}{@{}p{3.6cm}p{13.2cm}@{}}
-  \textbf{Programming}     & C/C++, Python, MATLAB \\
-  \textbf{Robotics}        & ROS, ROS~2, PX4 Autopilot, Gazebo, SITL, NVIDIA Isaac Sim, MATLAB/Simulink, Git \\
-  \textbf{Optimization \& ML} & CasADi, OpEn, JAX, PyTorch, TensorFlow \\
-  \textbf{Hardware}        & Pixhawk, Navio2, NVIDIA Jetson, Raspberry Pi, Arduino; 3D printing, laser cutting \\
-  \textbf{CAD}             & SolidWorks, Fusion 360, CATIA, AutoCAD \\
-  \textbf{Theory}          & Optimal control, MPC, nonlinear systems, multi-agent systems, reinforcement learning
-\end{tabular}
+\begin{tabularx}{\textwidth}{@{}>{\sffamily\small\bfseries}p{3.4cm}X@{}}
+  Programming        & C/C++, Python, MATLAB \\
+  Robotics           & ROS, ROS~2, PX4 Autopilot, Gazebo, SITL, NVIDIA Isaac Sim, MATLAB/Simulink, Git \\
+  Optimization \& ML & CasADi, OpEn, JAX, PyTorch, TensorFlow \\
+  Hardware           & Pixhawk, Navio2, NVIDIA Jetson, Raspberry Pi, Arduino; 3D printing, laser cutting \\
+  CAD                & SolidWorks, Fusion 360, CATIA, AutoCAD \\
+  Theory             & Optimal control, MPC, nonlinear systems, multi-agent systems, reinforcement learning
+\end{tabularx}
 
 %----------------------------------------------------------------- Training
 \section{Conferences, Training, and Outreach}
 \begin{itemize}
+  \item ICACS 2026, oral presentation (online), Phuket, Thailand, Dec 2026.
   \item IEEE Conference on Decision and Control (CDC 2024), conference and workshops, Milan, Italy, Dec 2024.
   \item Seminar: \textit{Cybersecurity Problems in Remote State Estimation} (Prof.\ Tongwen Chen), Kyushu University, Sep 2024.
   \item Automotive and Advanced Transportation Engineering, Tokyo Tech, KMITL, KMUTT, and NSTDA, 2022.
@@ -183,8 +210,8 @@ drone flocking, learning-based agile flight, and vision-based navigation for aer
 
 %----------------------------------------------------------------- Languages
 \section{Languages}
-\textbf{Thai:} Native \quad\textbullet\quad
-\textbf{English:} Full professional (TOEFL iBT 103/120, TOEIC 930/990) \quad\textbullet\quad
+\textbf{Thai:} Native \quad{\color{accent}\textbullet}\quad
+\textbf{English:} Full professional (TOEFL iBT 103/120, TOEIC 930/990) \quad{\color{accent}\textbullet}\quad
 \textbf{Japanese:} Elementary
 
 \end{document}

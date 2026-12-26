@@ -236,7 +236,7 @@ footer { font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--rul
     <div class="eyebrow">arXiv 2604.17335 · IEEE RA-L 2026</div>
     <h1>Learning Whole-Body Humanoid Locomotion via Motion Generation and Motion Tracking</h1>
     <div class="authors">Zewei Zhang, Kehan Wen, Michael Xu, Junzhe He, Chenhao Li, Takahiro Miki, Clemens Schwarke, Chong Zhang, Xue Bin Peng, Marco Hutter · ETH Zurich RSL, SFU, EPFL, NVIDIA</div>
-    <p class="lead">A diffusion model sketches the next 0.5&nbsp;s of human-style motion from the terrain ahead. An RL tracker turns that sketch into joint commands. What makes it work on a real Unitree G1: fine-tune the tracker while it follows the generator's own imperfect output.</p>
+    <p class="lead">A diffusion model sketches the next 0.5&nbsp;s of human-style motion from the terrain ahead. An RL tracker turns that sketch into joint commands. This works on a real Unitree G1 because the tracker is fine-tuned while it follows the generator's own imperfect output.</p>
     <div class="links"><a href="https://arxiv.org/abs/2604.17335">Paper (arXiv)</a><a href="https://wholebodylocomotion.github.io/">Project page &amp; video</a></div>
     <dl class="facts">
       <dt>Data</dt><dd>≈5 min of seed clips → ≈1 h after terrain augmentation</dd>
@@ -356,7 +356,7 @@ footer { font-size: 13.5px; color: var(--muted); border-top: 1px solid var(--rul
       <span class="note">MDM predicts the clean motion \(\mathbf X^{(0)}\) directly. The paper names the extra losses (velocity, joint consistency, terrain penetration, as in PARC) but not their formulas or weights.</span>
     </div>
   </div>
-  <p class="muted small">Robustness trick: during training the height scan and the 2 past frames are perturbed with noise, so the generator copes with a noisy real robot state.</p>
+  <p class="muted small">During training the height scan and the 2 past frames are perturbed with noise, so the generator copes with a noisy real robot state.</p>
 </section>
 
 <!-- TRACKER -->

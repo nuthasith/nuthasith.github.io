@@ -307,7 +307,7 @@ dl.gloss dd { margin: 0; color: var(--ink-2); }
 
 <section class="reading-start" aria-label="Start here">
 <p class="eyebrow">Start here</p>
-<h2>A policy flies. Training teaches it what to avoid.</h2>
+<h2>How the policy flies and what training teaches it</h2>
 <p>The policy reads a depth image, its velocity, the goal direction and the clearance margin <i>m</i>, then requests an
 acceleration. The margin is extra safety distance in metres, set per environment (<code>env.margin</code>). An
 environment is one of the simulated worlds flown in parallel. Training draws 0.1–0.3 m at random; <code>evaluate.py</code> uses 0.2 m by default
@@ -626,7 +626,7 @@ v as well as p.</p>
 <li>with <code>--dynamics charpi</code>, the whole controller and plant (next subsection).</li>
 </ul>
 
-<h3 id="gradients-charpi">Charpi supplies the flight; a simpler model supplies learning</h3>
+<h3 id="gradients-charpi">Charpi takes its gradients from a simpler model</h3>
 <p>With charpi, the charpi plant supplies the values; the point mass, run alongside as the surrogate, supplies the
 gradients. The charpi controller and plant run without gradients.</p>
 <p>This is a <strong>straight-through</strong> gradient: one model's values forward, another's gradients backward.
@@ -1013,8 +1013,8 @@ These SRs pool the 3 m forest and large-obstacle scenes, 80 trials per speed, wi
 </ul>
 <p>In the 3 m forest, the distance variant also had a higher observed SR than TOA + CBF, without a significant
 difference.</p>
-<p><strong>Limits of all these results:</strong> one seed. The p-values are unadjusted: not corrected for running
-many comparisons at once. Flights use this repository's Python simulator, not Flightmare/Unity (the photorealistic
+<p><strong>Limits of all these results:</strong> they come from one seed, and the p-values are unadjusted (not
+corrected for running many comparisons at once). Flights use this repository's Python simulator, not Flightmare/Unity (the photorealistic
 simulator the paper used).</p>
 <p>All evaluation JSONs, plots, checkpoints and deployment specs are kept. The manual's
 <a href="manual.html#local-results">measured local results</a> lists them, with the full ablation and benchmark
@@ -1123,7 +1123,7 @@ max(z<sub>body,z</sub>, 0.3))</code> (m: mass), through the inverse nominal thru
   the DR thrust scale.</li>
   <li><code>a0 = 2(η − 0.15)/0.65 − 1</code>, <code>a[1:4] = clamp(rates / rate_scale, −1, 1)</code>.</li>
 </ol>
-<p class="role">Why the max: the projection alone sank 0.1–0.9 m per manoeuvre while the attitude loop (about
+<p class="role">The max is there because the projection alone sank 0.1–0.9 m per manoeuvre while the attitude loop (about
 0.3–0.45 s) caught up, and PX4's <code>m|f|</code> climbs as much. The vertical-hold floor keeps the height.
 <code>ControllerConfig(att_gain, yaw_weight, max_tilt_deg, rate_scale)</code> is frozen and rejects
 <code>max_tilt_deg</code> outside (0, 90).</p>

@@ -1,5 +1,5 @@
-// Cloudflare Worker — visitor country tracker
-// Each country stored as its own KV key — no race conditions, no caching.
+// Cloudflare Worker: counts page views per country
+// Each country has its own KV key. Two visits from one country at the same moment can count as one.
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -14,7 +14,7 @@ export default {
       return new Response(null, { headers: CORS });
     }
 
-    // Record a visit — Cloudflare injects CF-IPCountry, no cookies needed
+    // Cloudflare adds CF-IPCountry, so no cookies are needed.
     if (pathname === '/visit') {
       const cc = request.headers.get('CF-IPCountry');
       if (cc && cc.length === 2 && cc !== 'XX' && cc !== 'T1') {
@@ -27,7 +27,7 @@ export default {
       return new Response(null, { status: 204, headers: CORS });
     }
 
-    // Return all country counts — always fresh, no cache
+    // KV reads can lag a write by about a minute.
     if (pathname === '/stats') {
       const { keys } = await env.VISITS.list();
       const counts = {};

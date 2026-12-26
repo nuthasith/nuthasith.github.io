@@ -827,7 +827,7 @@
         <a class="nav-link" href="#sec-dynamics">Fig. 6–7: GP-MPC</a>
         <a class="nav-link" href="#sec-deepc">Fig. 8–9: DeePC</a>
         <a class="nav-link" href="#sec-rl-bo">Fig. 10–12: Safe RL &amp; BO</a>
-        <a class="nav-link" href="#sec-table1">Table I: Master Comparison</a>
+        <a class="nav-link" href="#sec-table1">Table I: Method Comparison</a>
       </nav>
     </div>
   </header>
@@ -838,7 +838,7 @@
     <section class="hero" aria-label="Paper Overview">
       <div class="hero-top-row">
         <div class="hero-tags">
-          <span class="hero-tag">Tutorial Paper • IEEE CDC 10-Year Milestone (2016–2025)</span>
+          <span class="hero-tag">Tutorial Paper • 10 Years of Invited Sessions at IEEE CDC (2016–2025)</span>
           <span class="hero-tag">Systems &amp; Control (eess.SY) • Machine Learning (cs.LG)</span>
         </div>
         <div class="hero-links">
@@ -877,7 +877,7 @@
 
     <section class="card plain-box" aria-label="Summary in plain words">
       <span class="fig-badge">In plain words</span>
-      <p>A tutorial paper marking ten years of the Learning-Based Control invited sessions at the IEEE Conference on Decision and Control (CDC). It covers methods that mix machine learning with control theory, so a controller can learn from data and still come with stability or safety guarantees.</p>
+      <p>This tutorial paper marks ten years of the Learning-Based Control invited sessions at the IEEE Conference on Decision and Control (CDC). It covers methods that mix machine learning with control theory, so a controller can learn from data and still come with stability or safety guarantees.</p>
       <p>It sorts the methods into three families: (1) learn a model of the system, then design a controller for it; (2) skip the model and build the controller straight from recorded data; (3) learn or tune the controller itself (reinforcement learning, imitation learning, Bayesian optimization).</p>
       <p>For each family it asks the same questions: what is learned, what must be known beforehand, how the error is measured, and which guarantee survives. Small worked examples (a car on bumpy terrain, a cart-pole) show each idea.</p>
     </section>
@@ -895,7 +895,7 @@
       <!-- Figure 1 Interactive Reconstruction -->
       <div class="card">
         <span class="fig-badge">Fig. 1 • Architecture &amp; Scope of the Tutorial Paper</span>
-        <h3 class="fig-title">Bridging Machine Learning Flexibility with Control-Theoretic Guarantees</h3>
+        <h3 class="fig-title">Combining Machine Learning with Control-Theoretic Guarantees</h3>
         <p class="fig-caption">
           Color-coded exactly as in the paper: <strong>Green</strong> = Stability &amp; Safety Foundations (Section III); <strong>Orange</strong> = Methodological Paradigms from structured model-based learning to data-driven policy optimization (Sections IV–VI); <strong>Grey</strong> = Representative Application Domains (Section VII).
         </p>
@@ -1059,7 +1059,7 @@
       <div class="section-header">
         <div>
           <div class="section-eyebrow">Sections II–VI • Visual Math Cheat-Sheet</div>
-          <h2 class="section-title">Core Equations of the Paper — Color-Coded by Role</h2>
+          <h2 class="section-title">Core Equations of the Paper, Color-Coded by Role</h2>
         </div>
         <div class="legend-pills">
           <span class="legend-pill"><span class="dot" style="background:#38bdf8;"></span>State / Trajectory x, y</span>
@@ -1277,7 +1277,7 @@
         </figure>
           <ul class="read-list">
             <li><strong>&beta; = 0</strong> (no margin): lowest cost, but the car breaks the speed limit.</li>
-            <li><strong>Larger &beta;</strong>: fewer violations, higher cost. That is the trade-off.</li>
+            <li><strong>Larger &beta;</strong>: fewer violations, higher cost.</li>
             <li><strong>Grey ellipses</strong>: without the extra feedback controller the uncertainty grows faster, which would force an even tighter limit.</li>
             <li><strong>Green points</strong>: with data added inside the gap, the &beta; = 2 controller gets a lower cost and still no violations.</li>
           </ul>
@@ -1290,7 +1290,7 @@
       <div class="section-header">
         <div>
           <div class="section-eyebrow">Section V • Direct Data-Driven Control (Example 4)</div>
-          <h2 class="section-title">Fig. 8 &amp; Fig. 9: Data-Enabled Predictive Control (DeePC) — Flat vs. Bumpy Terrain</h2>
+          <h2 class="section-title">Fig. 8 &amp; Fig. 9: Data-Enabled Predictive Control (DeePC) on Flat vs. Bumpy Terrain</h2>
         </div>
         <p class="section-subtitle">Position-only output feedback (y = p) with stage cost ℓ(u,y) = (y − p_s)² + 0.02u², horizon L = 20, T_ini = 4</p>
       </div>
@@ -1298,7 +1298,7 @@
       <div class="two-col-figs">
         <div class="card">
           <span class="fig-badge">Fig. 8 • Flat Terrain (Linear System)</span>
-          <h3 class="fig-title">Enough Data, and DeePC Equals MPC</h3>
+          <h3 class="fig-title">With Enough Data, DeePC Equals MPC</h3>
           <p class="fig-caption">
             DeePC predicts the future directly from one recorded input/output run of length N, with no model in between. On flat terrain the car is a linear system, so the theory holds exactly.
           </p>
@@ -1314,9 +1314,9 @@
         </div>
         <div class="card">
           <span class="fig-badge">Fig. 9 • Bumpy Terrain + Measurement Noise</span>
-          <h3 class="fig-title">Off the Ideal Case: More Data and Regularisation</h3>
+          <h3 class="fig-title">Outside the Ideal Case: More Data and Regularisation</h3>
           <p class="fig-caption">
-            On bumpy terrain the car is no longer linear, and the measurements are noisy. The method still works, but it needs help.
+            On bumpy terrain the car is no longer linear, and the measurements are noisy. The method still works, but it needs more data and some regularisation.
           </p>
           <figure class="paper-fig">
           <a class="mat" href="figs/fig9.webp" target="_blank" rel="noopener"><img src="figs/fig9.webp" width="957" height="1065" loading="lazy" alt="Top row: tracking error falls slowly as data length grows from 51 to 800, and the N equal to 51 trajectory overshoots into the terrain valley. Bottom row: tracking error against regularisation weight lambda alpha for three values of lambda sigma, each with a best value in the middle, and the matching trajectories."></a>
@@ -1373,7 +1373,7 @@
           <div class="controls-bar">
             <div class="control-group">
               <button type="button" class="btn-toggle active" id="bo-step-btn">+ Evaluate Next BO Point (arg max EI)</button>
-              <button type="button" class="btn-toggle" id="bo-reset-btn">Reset to 4 Initial Trials</button>
+              <button type="button" class="btn-toggle" id="bo-reset-btn">Reset to 5 Initial Trials</button>
             </div>
             <span id="bo-iter-label" style="margin-left:auto; font-family:var(--font-mono); font-size:12px; font-weight:700;">Evaluations: n = 5</span>
           </div>
@@ -1396,7 +1396,7 @@
     <section id="sec-table1" class="section-block">
       <div class="section-header">
         <div>
-          <div class="section-eyebrow">Table I • Complete Synthesis Matrix (Sections IV–VI)</div>
+          <div class="section-eyebrow">Table I • Method Comparison (Sections IV–VI)</div>
           <h2 class="section-title">TABLE I: Overview of Learning-Based Control Method Families</h2>
         </div>
         <p class="section-subtitle">The paper's ten method families, with each cell shortened into plain words. The paper notes the listed controllers and guarantees are examples, not a full list.</p>
@@ -1800,7 +1800,7 @@
     });
 
     document.getElementById("bo-reset-btn").addEventListener("click", () => {
-      boPoints = [0.45, 1.25, 2.75, 3.65];
+      boPoints = [...INITIAL_BO_POINTS];
       drawBO();
     });
     drawBO();

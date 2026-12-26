@@ -169,7 +169,7 @@ window.MathJax = {
 <header>
   <div class="eyebrow">Primer for newcomers · humanoid whole-body control</div>
   <h1>SuperMimic, world models, and training humanoids</h1>
-  <p class="lede">Four parts, read in order. The diagrams carry most of the explanation, and every equation has a worked number next to it.</p>
+  <p class="lede">Four parts, read in order. Most equations have a worked number next to them.</p>
 
   <div class="tldr">
     <div class="k">The paper</div>
@@ -437,7 +437,7 @@ window.MathJax = {
     <figcaption><span class="fig-no">Fig 2.1</span>Same input, two ways to get the next state. The simulator is exact, but contact physics gives no usable gradient. The world model learns from the simulator's own logs, runs over 10× faster, and is differentiable. \(\xi\) holds that episode's random physics settings (friction etc.).</figcaption>
   </figure>
 
-  <h3>The catch: errors stack up</h3>
+  <h3>Prediction errors stack up</h3>
   <p>Feed the model its own predictions and small errors grow. SuperMimic uses two fixes: train the model on 8-step chains of its own predictions, and imagine only 32 steps ahead, letting a <b>critic</b> (a network that estimates future return) cover the rest.</p>
 
   <figure>
@@ -469,7 +469,7 @@ window.MathJax = {
       <text x="36" y="115" text-anchor="middle" class="s" transform="rotate(-90 36 115)">one joint angle</text>
     </svg>
     </div>
-    <figcaption><span class="fig-no">Fig 2.2</span>Illustration, not paper data. A model trained one step at a time drifts once it eats its own outputs. One trained on its own 8-step rollouts stays close. After 32 steps the rollout stops and the critic estimates what comes after.</figcaption>
+    <figcaption><span class="fig-no">Fig 2.2</span>Illustration, not paper data. A model trained one step at a time drifts once it is fed its own outputs. One trained on its own 8-step rollouts stays close. After 32 steps the rollout stops and the critic estimates what comes after.</figcaption>
   </figure>
 
   <h3>Two ways to learn from a world model</h3>
@@ -702,7 +702,7 @@ window.MathJax = {
     \[ \mathcal L_V(\psi)=\mathbb E\sum_{t=0}^{H-1}\big(V_t-\hat R_t\big)^2, \qquad \hat R_t=\hat r_{t+1}+\gamma\,(1-\hat d_{t+1})\big[(1-\lambda)V_{t+1}+\lambda\hat R_{t+1}\big] \]
     <p class="read">\(\hat R_t\) blends “trust the critic now” and “take one more imagined reward, then recurse”. Start from \(\hat R_H = V_H\). \(\lambda = 0.95\), \(\gamma = 0.99\).</p>
   </div>
-  <div class="ex">Why the critic matters: 32 steps is only 0.64 s. Without a critic, training fails at H ≤ 16 and the policy never settles after a push. With it, H = 16 already works, and the robot recovers from 0.5–4 m/s pushes within 0.5–2.4 s in simulation.</div>
+  <div class="ex">The critic matters because 32 steps is only 0.64 s. Without a critic, training fails at H ≤ 16 and the policy never settles after a push. With it, H = 16 already works, and the robot recovers from 0.5–4 m/s pushes within 0.5–2.4 s in simulation.</div>
 
   <h3>What goes in and out</h3>
   <div class="tbl">

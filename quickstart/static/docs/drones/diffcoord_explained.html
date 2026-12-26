@@ -189,7 +189,7 @@ window.MathJax = {
 
 <figure style="margin-top:26px">
   <div class="diag"><svg viewBox="-2 0 1004 318" role="img" aria-label="Forward pass: task features go into neural nets, which set the planner's settings; the planner makes trajectories; a meta-loss scores them. Backward pass: the loss gradient goes to an ADMM-LQR solver, which reuses planner quantities, and then updates the network weights."><defs><marker id="hf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah-fwd"/></marker><marker id="hb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah-bwd"/></marker><marker id="hr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah-reuse"/></marker><marker id="hn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah-ink"/></marker></defs><rect x="0" y="26" width="172" height="92" rx="6" class="b-plain"/><text x="86.0" y="60.0" text-anchor="middle" class="t">Task features <tspan class="m">χ</tspan></text><text x="86.0" y="79.0" text-anchor="middle" class="s">payload balance point</text><text x="86.0" y="96.0" text-anchor="middle" class="s">is off-center</text><rect x="276" y="26" width="172" height="92" rx="6" class="b-fwd"/><text x="362.0" y="60.0" text-anchor="middle" class="t">Neural nets <tspan class="m">π</tspan></text><text x="362.0" y="79.0" text-anchor="middle" class="s">one per agent,</text><text x="362.0" y="96.0" text-anchor="middle" class="s">weights <tspan class="m">ϖ</tspan></text><rect x="552" y="26" width="172" height="92" rx="6" class="b-fwd"/><text x="638.0" y="60.0" text-anchor="middle" class="t">ADMM-DDP planner</text><text x="638.0" y="79.0" text-anchor="middle" class="s">runs only 3 rounds</text><text x="638.0" y="96.0" text-anchor="middle" class="s">then stops</text><rect x="828" y="26" width="172" height="92" rx="6" class="b-fwd"/><text x="914.0" y="60.0" text-anchor="middle" class="t">Meta-loss <tspan class="m">L</tspan></text><text x="914.0" y="79.0" text-anchor="middle" class="s">task error +</text><text x="914.0" y="96.0" text-anchor="middle" class="s">plan vs copy gap</text><rect x="552" y="206" width="172" height="92" rx="6" class="b-bwd"/><text x="638.0" y="240.0" text-anchor="middle" class="t">ADMM-LQR solver</text><text x="638.0" y="259.0" text-anchor="middle" class="s">same 3 rounds,</text><text x="638.0" y="276.0" text-anchor="middle" class="s">same order</text><rect x="276" y="206" width="172" height="92" rx="6" class="b-bwd"/><text x="362.0" y="240.0" text-anchor="middle" class="t">Update <tspan class="m">ϖ</tspan></text><text x="362.0" y="259.0" text-anchor="middle" class="s">Adam step using</text><text x="362.0" y="276.0" text-anchor="middle" class="s"><tspan class="m">dL/dϖ</tspan></text><path d="M172 72.0 L274 72.0" class="l-fwd" marker-end="url(#hf)" /><path d="M448 72.0 L550 72.0" class="l-fwd" marker-end="url(#hf)" /><path d="M724 72.0 L826 72.0" class="l-fwd" marker-end="url(#hf)" /><text x="224" y="63.0" text-anchor="middle" class="lab-m"><tspan class="m">χ</tspan></text><text x="500" y="63.0" text-anchor="middle" class="lab-m"><tspan class="m">θ</tspan></text><text x="500" y="92.0" text-anchor="middle" class="s">settings</text><text x="776" y="63.0" text-anchor="middle" class="lab-m"><tspan class="m">τ</tspan></text><text x="776" y="92.0" text-anchor="middle" class="s">plan, copy</text><path d="M914 118 L914 252.0 L726 252.0" class="l-bwd" marker-end="url(#hb)" /><text x="820" y="243.0" text-anchor="middle" class="lab-m"><tspan class="m">∂L/∂τ</tspan></text><path d="M552 252.0 L450 252.0" class="l-bwd" marker-end="url(#hb)" /><text x="500" y="243.0" text-anchor="middle" class="lab-m"><tspan class="m">dτ/dθ</tspan></text><path d="M362 206 L362 120" class="l-bwd" marker-end="url(#hb)" /><text x="372" y="166.0" text-anchor="start" class="s">new <tspan class="m">ϖ</tspan></text><path d="M638 118 L638 204" class="l-reuse" marker-end="url(#hr)" /><text x="650" y="157.0" text-anchor="start" class="s-reuse">reuses gains, Hessians,</text><text x="650" y="174.0" text-anchor="start" class="s-reuse"><tspan class="m">ρ</tspan> and <tspan class="m">σ</tspan></text><path d="M0 224 L40 224" class="l-fwd" marker-end="url(#hf)" /><text x="50" y="228" text-anchor="start" class="s">Forward: make a plan</text><path d="M0 252 L40 252" class="l-bwd" marker-end="url(#hb)" /><text x="50" y="256" text-anchor="start" class="s">Backward: get gradients</text><path d="M0 280 L40 280" class="l-reuse" marker-end="url(#hr)" /><text x="50" y="284" text-anchor="start" class="s">Numbers reused</text></svg></div>
-  <figcaption><b>The whole idea.</b> Blue makes a plan. Orange works out how to change the settings. Green is why it is fast: the orange side reuses numbers the blue side already has.</figcaption>
+  <figcaption><b>The whole idea.</b> Blue makes a plan. Orange works out how to change the settings. Green marks the numbers the orange side reuses from the blue side, which is why it is fast.</figcaption>
 </figure>
 
 <nav style="margin-top:22px" aria-label="Sections">
@@ -240,7 +240,7 @@ window.MathJax = {
   <div class="intro">
     <p class="tag">§II-B · Algorithm 1</p>
     <h2>The planner splits the work three ways</h2>
-    <p>Each agent keeps a plan and a safe copy of that plan. The plan obeys dynamics. The copy obeys constraints. ADMM pushes the two to match.</p>
+    <p>Each agent keeps a plan that obeys dynamics and a safe copy of it that obeys constraints. ADMM pushes the two to match.</p>
   </div>
   <div class="eq"><div class="tex">\[\vx_{i,k}=\tx_{i,k},\qquad \vu_{i,k}=\tu_{i,k},\qquad \forall i\]</div><span class="n">eq 3</span></div>
   <figure>
@@ -293,7 +293,7 @@ window.MathJax = {
   <div class="intro">
     <p class="tag">§IV · The key idea</p>
     <h2>The gradient solver mirrors the planner</h2>
-    <p>Differentiate each planner step and you get a matching gradient step. Top half of the paper's figure: planner. Bottom half: its twin.</p>
+    <p>Differentiate each planner step and you get a matching gradient step. In the paper's figure, the top half is the planner and the bottom half is the gradient solver.</p>
   </div>
   <div class="pair wide-left">
     <figure>
@@ -303,7 +303,7 @@ window.MathJax = {
     <div class="stack">
       <p>Here \(\mX=\dd\vx/\dd\vth\) and \(\mU=\dd\vu/\dd\vth\). They are matrices: one column per setting.</p>
       <p class="gloss">For one agent, \(\mX\in\mathbb{R}^{n_i\times p}\), where \(p\) is the total number of settings.</p>
-      <p class="gloss">Same ADMM penalties, same round budget, same parallel split. There is no second solver to tune.</p>
+      <p class="gloss">The gradient solver uses the planner's ADMM penalties, round budget and parallel split, so there is no second solver to tune.</p>
     </div>
   </div>
 
@@ -362,7 +362,7 @@ window.MathJax = {
   <div class="pair">
     <div class="sheet">
       <div class="eq"><div class="tex">\[\hat H^{x\theta}=\nabla_{\vth}\hat H^{x}-\rho\,\hd{\frac{\dd\tx^{a-1}}{\dd\vth}}+\hd{\frac{\dd\vnu^{a-1}}{\dd\vth}}\]</div><span class="n">eq 27a</span></div>
-      <p class="gloss">The dashed links in math form. Last round's gradients (red) enter this round's LQR as a linear cost. This coupling is what a single-agent method never has to handle.</p>
+      <p class="gloss">The dashed links in math form. Last round's gradients (red) enter this round's LQR as a linear cost. A single-agent method never has to handle this coupling.</p>
     </div>
     <div class="sheet">
       <div class="eq"><div class="tex">\[\begin{aligned}\hat{\mathcal{L}}_k={}&\sum_i\big(e_{x_i}^2+e_{u_i}^2\big)+\frac{1}{2\mu}\sum_{i}\sum_{j\ne i}h_{ij}^2\\&-\mu\sum_i\Big[\ln(-g_i)+\sum_{j\ne i}\ln(-g_{ij})\Big]\end{aligned}\]</div><span class="n">eq 33</span></div>

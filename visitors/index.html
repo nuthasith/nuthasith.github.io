@@ -4,23 +4,37 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="robots" content="noodp" />
-        <title>Visitor Map | Nuthasith G.</title><meta name="Description" content="Nuthasith Gerdpratoom — PhD student in Electrical and Computer Engineering at NUS. Research, publications, and engineering projects."><meta property="og:url" content="https://nuthasith.github.io/visitors/">
+        <title>Visitor Map - Nuthasith G.</title><meta name="Description" content="Nuthasith Gerdpratoom is a PhD student in Electrical and Computer Engineering at NUS. Publications, robotics projects, awards and CV."><meta property="og:url" content="https://nuthasith.github.io/visitors/">
   <meta property="og:site_name" content="Nuthasith G.">
   <meta property="og:title" content="Visitor Map">
-  <meta property="og:description" content="Nuthasith Gerdpratoom — PhD student in Electrical and Computer Engineering at NUS. Research, publications, and engineering projects.">
+  <meta property="og:description" content="Nuthasith Gerdpratoom is a PhD student in Electrical and Computer Engineering at NUS. Publications, robotics projects, awards and CV.">
   <meta property="og:locale" content="en_us">
   <meta property="og:type" content="article">
 
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Visitor Map">
-  <meta name="twitter:description" content="Nuthasith Gerdpratoom — PhD student in Electrical and Computer Engineering at NUS. Research, publications, and engineering projects.">
+  <meta name="twitter:description" content="Nuthasith Gerdpratoom is a PhD student in Electrical and Computer Engineering at NUS. Publications, robotics projects, awards and CV.">
 <meta name="application-name" content="Nuthasith Gerdpratoom">
 <meta name="apple-mobile-web-app-title" content="Nuthasith Gerdpratoom">
 <meta name="referrer" content="no-referrer" /><meta name="theme-color" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><meta name="google-site-verification" content="JYs5MnrP8-eEacmfmGbsH6-4LSKKoDpdSrkGH-I8wBQ" /><link rel="stylesheet" href="/css/sakura.css">
-<script src="/js/sakura.js" defer></script>
-<script data-goatcounter="https://nuthasith.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script><script>new Image().src="https:\/\/visitor-tracker.nuthasith-g.workers.dev/visit";</script><link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+<script src="/js/sakura.js" defer></script><script data-goatcounter="https://nuthasith.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>new Image().src="https:\/\/visitor-tracker.nuthasith-g.workers.dev/visit";</script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const toggle = document.getElementById('menu-toggle-mobile');
+  toggle.tabIndex = 0;
+  toggle.setAttribute('role', 'button');
+  toggle.setAttribute('aria-label', 'Menu');
+  toggle.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    toggle.click();
+  });
+});
+</script>
+<link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://nuthasith.github.io/visitors/" /><link rel="next" href="https://nuthasith.github.io/about/" /><link rel="stylesheet" href="/css/style.min.css"><link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://nuthasith.github.io/visitors/" /><link rel="next" href="https://nuthasith.github.io/publications/" /><link rel="stylesheet" href="/css/style.min.css"><link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
         <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css"></noscript><link rel="preload" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
         <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css"></noscript><script type="application/ld+json">
     {
@@ -69,12 +83,9 @@
     </div>
 </header><main class="main">
                 <div class="container"><div class="page single">
+    <h1 class="single-title">Visitor Map</h1>
     <div class="content" id="content">
-        <h1 class="single-title animated flipInX">Visitor Map</h1>
-        <p style="opacity: 0.65; margin-bottom: 1.5rem;">
-            Where in the world are visitors coming from? Tracked cookie-free.
-        </p>
-
+        <p class="visitor-note">Page views by country, counted without cookies.</p>
         <div id="chartdiv" style="width: 100%; height: 480px;"></div>
         <div id="visitor-table" style="margin-top: 2rem;"></div>
     </div>
@@ -84,191 +95,133 @@
 <script src="https://cdn.amcharts.com/lib/5/map.js"></script>
 <script src="https://cdn.amcharts.com/lib/5/geodata/worldLow.js"></script>
 <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
-
 <script>
-(async function () {
-    var workerURL = 'https:\/\/visitor-tracker.nuthasith-g.workers.dev';
-    if (!workerURL) {
-        document.getElementById('chartdiv').innerHTML =
-            '<p style="padding:2rem;opacity:0.5">Visitor tracking not configured yet.</p>';
-        return;
-    }
-
-    var counts = {};
+(async () => {
+    const chartDiv = document.getElementById('chartdiv');
+    let counts;
     try {
-        var res = await fetch(workerURL + '/stats');
-        if (!res.ok) throw new Error();
-        counts = await res.json();
-    } catch (e) {
-        document.getElementById('chartdiv').innerHTML =
-            '<p style="padding:2rem;opacity:0.5">Could not load visitor data.</p>';
+        const response = await fetch('https:\/\/visitor-tracker.nuthasith-g.workers.dev/stats');
+        if (!response.ok || !window.am5map || !window.am5geodata_worldLow) throw new Error();
+        counts = await response.json();
+    } catch {
+        chartDiv.innerHTML = '<p class="visitor-note">Could not load visitor data.</p>';
         return;
     }
 
-    var isDark = document.body.getAttribute('theme') === 'dark';
+    const names = Object.fromEntries(am5geodata_worldLow.features.map((f) => [f.id, f.properties.name]));
+    names.TW = 'Republic of China';
 
-    
-    var codeToName = {};
-    am5geodata_worldLow.features.forEach(function (f) {
-        if (f.id) codeToName[f.id] = f.properties.name;
-    });
-    codeToName['TW'] = 'Republic of China';
+    const countries = Object.entries(counts)
+        .filter(([id]) => /^[A-Z]{2}$/.test(id))
+        .map(([id, value]) => ({ id, value, name: names[id] || id }))
+        .sort((a, b) => b.value - a.value);
 
-    var validCodes = Object.keys(counts).filter(function (code) {
-        return /^[A-Za-z]{2}$/.test(code);
-    });
+    let root;
+    function drawMap() {
+        const dark = document.body.getAttribute('theme') === 'dark';
+        const color = (light, night) => am5.color(dark ? night : light);
+        const pinColor = color(0x2d96bd, 0x55bde2);
 
-    var mapData = validCodes.map(function (code) {
-        var id = code.toUpperCase();
-        return { id: id, value: counts[code], name: codeToName[id] || id };
-    });
+        
+        const data = countries.map((country) => ({ ...country }));
 
-    var root = am5.Root.new('chartdiv');
-    root.setThemes([am5themes_Animated.new(root)]);
+        root?.dispose();
+        root = am5.Root.new(chartDiv);
+        root.setThemes([am5themes_Animated.new(root)]);
 
-    var chart = root.container.children.push(am5map.MapChart.new(root, {
-        panX: 'translateX',
-        panY: 'translateY',
-        projection: am5map.geoMercator(),
-        paddingTop: 10,
-        paddingBottom: 10,
-    }));
+        const chart = root.container.children.push(am5map.MapChart.new(root, {
+            panX: 'translateX',
+            panY: 'translateY',
+            projection: am5map.geoMercator(),
+            paddingTop: 10,
+            paddingBottom: 10,
+        }));
 
-    var polygonSeries = chart.series.push(am5map.MapPolygonSeries.new(root, {
-        geoJSON: am5geodata_worldLow,
-        valueField: 'value',
-        calculateAggregates: true,
-    }));
-
-    polygonSeries.mapPolygons.template.setAll({
-        tooltipText: '{name}: {value} visitors',
-        interactive: true,
-        fill: am5.color(isDark ? 0x363c47 : 0xe8eef4),
-        stroke: am5.color(isDark ? 0x292a2d : 0xf0f0f0),
-        strokeWidth: 0.5,
-    });
-
-    polygonSeries.mapPolygons.template.states.create('hover', {
-        fill: am5.color(isDark ? 0x55bde2 : 0x2d96bd),
-    });
-
-    polygonSeries.set('heatRules', [{
-        target: polygonSeries.mapPolygons.template,
-        dataField: 'value',
-        min: am5.color(isDark ? 0x1e4060 : 0xaad0ee),
-        max: am5.color(isDark ? 0x55bde2 : 0x1a6bbf),
-        key: 'fill',
-    }]);
-
-    polygonSeries.data.setAll(mapData);
-
-    
-    var pinSeries = chart.series.push(am5map.MapPointSeries.new(root, {
-        polygonIdField: 'id',
-    }));
-
-    pinSeries.bullets.push(function (root, series, dataItem) {
-        var r = 12;
-        var stemH = 8;
-        var pinColor = am5.color(isDark ? 0x55bde2 : 0x2d96bd);
-        var strokeColor = am5.color(isDark ? 0x1a1a1a : 0xffffff);
-
-        var container = am5.Container.new(root, {
-            width: r * 2,
-            height: r * 2 + stemH,
-            centerX: am5.p50,
-            centerY: am5.percent(100),
-            tooltipText: '{name}: {value} visitors',
+        const areas = chart.series.push(am5map.MapPolygonSeries.new(root, {
+            geoJSON: am5geodata_worldLow,
+            valueField: 'value',
+            calculateAggregates: true,
+        }));
+        const area = areas.mapPolygons.template;
+        area.setAll({
+            tooltipText: '{name}: {value}',
+            interactive: true,
+            fill: color(0xe8eef4, 0x363c47),
+            stroke: color(0xf0f0f0, 0x292a2d),
+            strokeWidth: 0.5,
         });
+        area.adapters.add('tooltipText', (text, target) => target.dataItem?.get('value') ? text : '{name}');
+        area.states.create('hover', { fill: pinColor });
+        areas.set('heatRules', [{
+            target: area,
+            dataField: 'value',
+            min: color(0xaad0ee, 0x1e4060),
+            max: color(0x1a6bbf, 0x55bde2),
+            key: 'fill',
+        }]);
+        areas.data.setAll(data);
 
         
-        container.children.push(am5.Circle.new(root, {
-            radius: r,
-            x: r,
-            y: r,
-            centerX: am5.p50,
-            centerY: am5.p50,
-            fill: pinColor,
-            stroke: strokeColor,
-            strokeWidth: 1.5,
-        }));
+        const pins = chart.series.push(am5map.MapPointSeries.new(root, { polygonIdField: 'id' }));
+        pins.bullets.push(() => {
+            const r = 12;
+            const stem = 8;
+            const pin = am5.Container.new(root, {
+                width: r * 2,
+                height: r * 2 + stem,
+                centerX: am5.p50,
+                centerY: am5.p100,
+                tooltipText: '{name}: {value}',
+            });
+            pin.children.push(am5.Circle.new(root, {
+                radius: r,
+                x: r,
+                y: r,
+                centerX: am5.p50,
+                centerY: am5.p50,
+                fill: pinColor,
+                stroke: color(0xffffff, 0x1a1a1a),
+                strokeWidth: 1.5,
+            }));
+            pin.children.push(am5.Graphics.new(root, {
+                svgPath: `M -5 0 L 5 0 L 0 ${stem} Z`,
+                fill: pinColor,
+                x: r,
+                y: r * 2 - 2,
+                centerX: am5.p50,
+            }));
+            pin.children.push(am5.Label.new(root, {
+                text: "{value.formatNumber('#.#a')}",
+                populateText: true,
+                fill: am5.color(0xffffff),
+                x: r,
+                y: r,
+                centerX: am5.p50,
+                centerY: am5.p50,
+                fontSize: 10,
+                fontWeight: '700',
+            }));
+            return am5.Bullet.new(root, { sprite: pin });
+        });
+        pins.data.setAll(data);
+        chart.appear(1000, 100);
+    }
 
-        
-        container.children.push(am5.Graphics.new(root, {
-            svgPath: 'M -5 0 L 5 0 L 0 ' + stemH + ' Z',
-            fill: pinColor,
-            x: r,
-            y: r * 2 - 2,
-            centerX: am5.p50,
-        }));
+    drawMap();
+    new MutationObserver(drawMap).observe(document.body, { attributes: true, attributeFilter: ['theme'] });
 
-        
-        container.children.push(am5.Label.new(root, {
-            text: '{value}',
-            populateText: true,
-            fill: am5.color(0xffffff),
-            x: r,
-            y: r,
-            centerX: am5.p50,
-            centerY: am5.p50,
-            fontSize: 10,
-            fontWeight: '700',
-        }));
-
-        return am5.Bullet.new(root, { sprite: container });
-    });
-
-    pinSeries.data.setAll(mapData);
-    chart.appear(1000, 100);
-
-    
-    var sorted = validCodes
-        .map(function (code) {
-            var id = code.toUpperCase();
-            return { name: codeToName[id] || id, count: counts[code] };
-        })
-        .sort(function (a, b) { return b.count - a.count; });
-
-    var total = sorted.reduce(function (s, r) { return s + r.count; }, 0);
-
+    const total = countries.reduce((sum, country) => sum + country.value, 0);
     document.getElementById('visitor-table').innerHTML =
-        '<h3>' + total + ' visitors from ' + sorted.length + ' countries</h3>' +
-        '<table class="gc-table"><thead><tr><th>Country</th><th>Visitors</th></tr></thead><tbody>' +
-        sorted.map(function (r) {
-            return '<tr><td>' + r.name + '</td><td>' + r.count + '</td></tr>';
-        }).join('') +
+        `<h3>${total} page views from ${countries.length} ${countries.length === 1 ? 'country' : 'countries'}</h3>` +
+        '<table class="gc-table"><thead><tr><th>Country</th><th>Page views</th></tr></thead><tbody>' +
+        countries.map(({ name, value }) => `<tr><td>${name}</td><td>${value}</td></tr>`).join('') +
         '</tbody></table>';
 })();
 </script>
-
 <style>
-.gc-table {
-    width: 100%;
-    max-width: 480px;
-    border-collapse: collapse;
-    font-size: 0.9rem;
-    margin-top: 0.75rem;
-}
-.gc-table th,
-.gc-table td {
-    padding: 0.45rem 1rem;
-    text-align: left;
-    border-bottom: 1px solid #f0f0f0;
-}
-[theme=dark] .gc-table th,
-[theme=dark] .gc-table td {
-    border-bottom-color: #363636;
-}
-.gc-table th {
-    font-weight: 600;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    opacity: 0.55;
-}
-.gc-table tr:last-child td {
-    border-bottom: none;
-}
+.visitor-note { color: var(--portfolio-muted); }
+.gc-table { font-size: 0.9rem; }
+.gc-table th { text-align: left; }
 </style></div>
             </main><footer class="footer">
         <div class="footer-container"><div class="footer-line">
@@ -284,5 +237,5 @@
         <div id="fixed-buttons-hidden"><a href="#" id="view-comments" class="fixed-button" title="View Comments">
                 <i class="fas fa-comment fa-fw" aria-hidden="true"></i>
             </a>
-        </div><script src="https://cdn.jsdelivr.net/npm/lazysizes@5.3.2/lazysizes.min.js"></script><script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.11/dist/clipboard.min.js"></script><script src="https://cdn.jsdelivr.net/npm/sharer.js@0.5.2/sharer.min.js"></script><script>window.config=null;</script><script src="/js/theme.min.js"></script></body>
+        </div><script src="https://cdn.jsdelivr.net/npm/lazysizes@5.3.2/lazysizes.min.js"></script><script>window.config={"data":{}};</script><script src="/js/theme.min.js"></script></body>
 </html>

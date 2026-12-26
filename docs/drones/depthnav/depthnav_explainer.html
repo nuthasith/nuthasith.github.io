@@ -672,19 +672,19 @@
 
       <div class="hero-links">
         <a href="https://arxiv.org/pdf/2509.08177" target="_blank" rel="noopener" class="ext-btn ext-btn-primary">
-          &#128196; Read PDF (arXiv:2509.08177)
+          Read PDF (arXiv:2509.08177)
         </a>
         <a href="https://arxiv.org/html/2509.08177v2" target="_blank" rel="noopener" class="ext-btn">
-          &#127760; arXiv HTML (v2)
+          arXiv HTML (v2)
         </a>
         <a href="https://github.com/rislab/depthnav" target="_blank" rel="noopener" class="ext-btn">
-          &#128187; Code: github.com/rislab/depthnav
+          Code: github.com/rislab/depthnav
         </a>
         <a href="https://www.kshitijgoel.com/projects/quadrotor-navigation-rl-2026/" target="_blank" rel="noopener" class="ext-btn">
-          &#127919; Project Page
+          Project Page
         </a>
         <a href="https://youtu.be/RbHJ69o-zUc" target="_blank" rel="noopener" class="ext-btn">
-          &#9654; Experiment Video (YouTube)
+          Experiment Video (YouTube)
         </a>
       </div>
 
@@ -717,7 +717,7 @@
       <span class="fig-badge">In plain words</span>
       <p>A drone flies to a goal using only a depth camera and its own velocity and attitude estimate. One small neural network turns those inputs straight into thrust and a yaw angle. There is no map and no separate planner on board.</p>
       <p>Earlier networks of this kind keep the nose pointed at the goal, so they get stuck or crash when a big wall is in the way. This paper adds two things during training: a loss that rewards pointing the camera where the drone is moving, and a time-of-arrival (ToA) map, which is a grid that stores how long the fastest collision-free route to the goal takes from every point. The map is used only to compute the training loss. The trained network never sees it.</p>
-      <p>Result: 86% success over 1,350 simulated trials (best baseline: 52%), and 20 real outdoor flights covering 589 m with no crash.</p>
+      <p>The trained policy had 86% success over 1,350 simulated trials (best baseline: 52%), and made 20 real outdoor flights covering 589 m with no crash.</p>
     </section>
 
     <!-- SECTION 1: FIGURES 1 & 2 -->
@@ -829,7 +829,7 @@
           </div>
 
           <div id="traj-caption-box" style="margin-top: 12px; font-size: 13px; color: var(--ink-secondary); background: var(--surface-elevated); padding: 10px 14px; border-radius: 8px;">
-            <strong style="color: var(--emerald);">Ours (Yaw + ToA):</strong> During training, the ToA map gradient <code style="color:var(--brand)">-&nabla;T(x)</code> sets the target velocity direction around the wall, while <code style="color:var(--brand)">L<sub>yaw</sub></code> aligns the depth camera (<code style="color:var(--brand)">x<sup>B</sup></code>) with the flight path. At test time, no map is needed!
+            <strong style="color: var(--emerald);">Ours (Yaw + ToA):</strong> During training, the ToA map gradient <code style="color:var(--brand)">-&nabla;T(x)</code> sets the target velocity direction around the wall, while <code style="color:var(--brand)">L<sub>yaw</sub></code> aligns the depth camera (<code style="color:var(--brand)">x<sup>B</sup></code>) with the flight path. At test time, no map is needed.
           </div>
         </div>
 
@@ -867,7 +867,7 @@
         <span class="fig-badge">Fig. 3 · Layers and Tensor Shapes</span>
         <h3 class="fig-title">Single-Network Planning &amp; Control Policy</h3>
         <p class="fig-desc">
-          Unlike Zhang et al. [2], this architecture uses a dedicated <strong>Target Extractor</strong> incorporating <em>goal importance</em> (<var>1 / d<sub>goal</sub></var> so the network knows whether the goal is in front of or behind an obstacle in the depth map), applies <strong>LayerNorm</strong> before summing, and predicts <strong>Yaw <var>&psi;<sub>k</sub></var></strong> alongside 3D mass-normalized thrust <var>t<sub>k</sub></var>.
+          Unlike Zhang et al. [2], this architecture uses a dedicated <strong>Target Extractor</strong> that includes <em>goal importance</em> (<var>1 / d<sub>goal</sub></var>, so the network knows whether the goal is in front of or behind an obstacle in the depth map), applies <strong>LayerNorm</strong> before summing, and predicts <strong>Yaw <var>&psi;<sub>k</sub></var></strong> alongside 3D mass-normalized thrust <var>t<sub>k</sub></var>.
         </p>
 
         <figure class="paper-fig" style="margin-bottom:0;">
@@ -893,7 +893,7 @@
           <span class="fig-badge">Fig. 4 · ToA Map + Interactive Sketch</span>
           <h3 class="fig-title">Time-of-Arrival Heatmap <var>T(x)</var> &amp; Shortest-Path Gradients</h3>
           <p class="fig-desc">
-            Local ESDF maps only push the robot away from walls, trapping it in concave rooms. The ToA map propagates wavefront travel time from the red goal using speed <var>F(x)</var> (Eq. 12), so <var>-&nabla;T(x)</var> guides trajectories smoothly around corners.
+            Local ESDF maps only push the robot away from walls, so it gets trapped in concave rooms. The ToA map propagates wavefront travel time from the red goal using speed <var>F(x)</var> (Eq. 12), so <var>-&nabla;T(x)</var> guides trajectories smoothly around corners.
           </p>
 
           <figure class="paper-fig">
@@ -913,12 +913,12 @@
           </div>
 
           <div class="diagram-box" style="text-align:center;">
-            <canvas id="fig4-canvas" width="480" height="260" style="max-width:100%; border-radius:8px; cursor:crosshair;" title="Click anywhere in free space to spawn a new test trajectory along the ToA gradient!"></canvas>
+            <canvas id="fig4-canvas" width="480" height="260" style="max-width:100%; border-radius:8px; cursor:crosshair;" title="Click anywhere in free space to start a new path along the ToA gradient"></canvas>
             <div class="legend-bar" style="justify-content:center;">
               <span><span class="legend-dot" style="background:#ef4444;"></span>Goal (<var>T = 0</var>)</span>
               <span><span class="legend-dot" style="background:#22c55e;"></span>Start Points</span>
               <span><span class="legend-dot" style="background:linear-gradient(90deg, #fde047, #1d4ed8); width:28px; border-radius:4px;"></span>ToA Travel Time <var>T(x)</var> (Low &rarr; High)</span>
-              <span style="color:var(--brand); font-weight:600;">&#128070; Click canvas to trace a path!</span>
+              <span style="color:var(--brand); font-weight:600;">Click the canvas to trace a path</span>
             </div>
           </div>
         </div>
@@ -1108,7 +1108,7 @@
           <span class="fig-badge">TABLE I · Loss Function Parameters (Exact Paper Values)</span>
           <h3 class="fig-title">Hyperparameters in Total Loss <var>L</var> (Eq. 4, 14)</h3>
           <p class="fig-desc">
-            Notice that obstacle avoidance (<var>&lambda;<sub>clearance</sub> = 6.0, &lambda;<sub>collision</sub> = 6.0</var>) and velocity tracking (<var>&lambda;<sub>v</sub> = 4.0</var>) carry the largest weights.
+            Obstacle avoidance (<var>&lambda;<sub>clearance</sub> = 6.0, &lambda;<sub>collision</sub> = 6.0</var>) and velocity tracking (<var>&lambda;<sub>v</sub> = 4.0</var>) carry the largest weights.
           </p>
 
           <div class="table-wrapper">
@@ -1258,7 +1258,7 @@
           <span class="fig-badge">Fig. 6 · Attitude Control With and Without Body Rates</span>
           <h3 class="fig-title">Eliminating the 200 ms Attitude Tracking Latency</h3>
           <p class="fig-desc">
-            Controllers tracking only desired orientation <var>R<sub>d</sub></var> (as in [2]) suffer a <strong>~200 ms response lag</strong> (Fig. 6a). Adding the Euler-Jacobian body-rate derivative term <var>&omega;<sub>d</sub></var> (Eq. 15) achieves near-zero latency (Fig. 6b).
+            Controllers that track only the desired orientation <var>R<sub>d</sub></var> (as in [2]) have a <strong>~200 ms response lag</strong> (Fig. 6a). Adding the Euler-Jacobian body-rate derivative term <var>&omega;<sub>d</sub></var> (Eq. 15) brings the latency close to zero (Fig. 6b).
           </p>
 
           <figure class="paper-fig" style="margin-bottom:0; max-width:520px;">
@@ -1388,7 +1388,7 @@
         <span class="fig-badge">Fig. 10 &amp; Fig. 11 · Forest Flight and Night Flights</span>
         <h3 class="fig-title">Real-World Forest Underbrush Navigation (Fig. 10) &amp; Night Flights (Fig. 11)</h3>
         <p class="fig-desc">
-          In <strong>Table III Forest Flight 4 (Fig. 10)</strong>, the quadrotor traverses <strong>70.1 m in 23.7 s</strong> under dense tree canopy, predicting up to <strong>30&deg; yaw changes</strong> to weave through branches at speeds up to <strong>3.8 m/s</strong> (<var>v<sub>max</sub> = 5.0</var> m/s). The third row of Fig. 10 shows what the network actually sees: the depth image after it is inverted and max-pooled down to a coarse grid.
+          In <strong>Table III Forest Flight 4 (Fig. 10)</strong>, the quadrotor flies <strong>70.1 m in 23.7 s</strong> under dense tree canopy. The policy predicts up to <strong>30&deg; yaw changes</strong> to weave through branches at speeds up to <strong>3.8 m/s</strong> (<var>v<sub>max</sub> = 5.0</var> m/s). The third row of Fig. 10 shows what the network sees: the depth image after it is inverted and max-pooled down to a coarse grid.
         </p>
 
         <div class="grid-2">
@@ -1410,7 +1410,7 @@
             <span class="fig-badge">TABLE III · Complete Hardware Flight Trials (20 Flights, 589 m Total, 0 Collisions)</span>
             <h3 class="fig-title">All 20 Outdoor Hardware Flights (Arena Flights 1–15 &amp; Forest Flights 1–5)</h3>
             <p class="fig-desc" style="margin-bottom:0;">
-              Every single flight from Table III in the paper. Filter by environment or sort by metric to inspect flight times, path lengths, target speed limits (<var>v<sub>max</sub></var>), max speeds, and average speeds.
+              Every flight from Table III in the paper. Filter by environment or sort by metric to inspect flight times, path lengths, target speed limits (<var>v<sub>max</sub></var>), max speeds, and average speeds.
             </p>
           </div>
           <div class="btn-group" role="tablist" aria-label="Table III environment filter">

@@ -1,0 +1,15 @@
+{{- /* One CV row: optional logo, title with dates on the right, organisation line, then markdown details. */ -}}
+{{- $logo := .Get "logo" -}}
+<div class="cv-entry{{ if not $logo }} cv-entry-plain{{ end }}">
+  {{- with $logo }}
+  <div class="cv-entry-logo"><img src="{{ . }}" alt="" loading="lazy"></div>
+  {{- end }}
+  <div class="cv-entry-body">
+    <div class="cv-entry-head">
+      <span class="cv-entry-title">{{ .Get "title" | markdownify }}</span>
+      {{- with .Get "date" }}<span class="cv-entry-date">{{ . }}</span>{{ end }}
+    </div>
+    {{- with .Get "org" }}<div class="cv-entry-org">{{ . | markdownify }}{{ with $.Get "place" }} · {{ . }}{{ end }}</div>{{ end }}
+    {{- with .Inner }}<div class="cv-entry-details">{{ . | markdownify }}</div>{{ end }}
+  </div>
+</div>

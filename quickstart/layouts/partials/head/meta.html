@@ -1,4 +1,6 @@
 {{- $params := .Scratch.Get "params" -}}
+{{- /* theme.min.js crashes on pages where the theme leaves window.config unset (404, visitors). */ -}}
+{{- .Scratch.SetInMap "this" "config" (dict "data" dict) -}}
 
 <meta name="Description" content="{{ $params.description | default .Site.Params.description }}">
 
@@ -23,7 +25,23 @@
 {{- end -}}
 <link rel="stylesheet" href="/css/sakura.css">
 <script src="/js/sakura.js" defer></script>
-<script data-goatcounter="https://nuthasith.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-{{- with .Site.Params.visitorWorkerURL -}}
-<script>new Image().src="{{ . }}/visit";</script>
-{{- end -}}
+{{- if .Params.noindex -}}
+<meta name="robots" content="noindex, nofollow">
+{{- else if not hugo.IsServer -}}
+<script data-goatcounter="https://nuthasith.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>new Image().src="{{ .Site.Params.visitorWorkerURL }}/visit";</script>
+{{- end }}
+<script>
+{{- /* The theme's mobile menu button is a plain div. Make it reachable by keyboard and screen reader. */}}
+document.addEventListener('DOMContentLoaded', () => {
+  const toggle = document.getElementById('menu-toggle-mobile');
+  toggle.tabIndex = 0;
+  toggle.setAttribute('role', 'button');
+  toggle.setAttribute('aria-label', 'Menu');
+  toggle.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    toggle.click();
+  });
+});
+</script>

@@ -318,7 +318,7 @@ footer { font: 400 13px/1.6 var(--f-mono); color: var(--muted); border-top: 1px 
 <section>
   <div class="sec-head"><div class="eyebrow">§ III-B · Training signal</div><h2>Gradients flow back through the physics</h2></div>
   <div class="prose">
-    <p><dfn>BPTT</dfn> (backpropagation through time) means: roll the simulator forward for a few steps, then apply the chain rule backward through every step. Because the simulator is written in PyTorch, the slope of the reward with respect to the network weights is exact inside the rollout. No critic has to guess it.</p>
+    <p><dfn>BPTT</dfn> (backpropagation through time) means: roll the simulator forward for a few steps, then apply the chain rule backward through every step. Because the simulator is written in PyTorch, the slope of the reward with respect to the network weights is exact inside the rollout, and no critic has to estimate it.</p>
   </div>
   <div class="diagram">
     <div class="seg" role="group" aria-label="Choose what the diagram shows">
@@ -385,7 +385,7 @@ footer { font: 400 13px/1.6 var(--f-mono); color: var(--muted); border-top: 1px 
       <div class="tag">Eq. 4</div>
       <div class="body">
         <div class="eq">\[ J(\theta)=\mathbb{E}_{\tau\sim\pi_\theta}\Big[\sum_{t=1}^{T}\gamma^{t}\,\class{c-rew}{R(s_t,a_t)}\Big] \]</div>
-        <p>The goal: the discounted sum of rewards over a rollout of \(T\) steps. \(\gamma\) is the discount, between 0 and 1.</p>
+        <p>The objective is the discounted sum of rewards over a rollout of \(T\) steps. \(\gamma\) is the discount, between 0 and 1.</p>
       </div>
     </div>
     <div class="eq-card">
@@ -399,7 +399,7 @@ footer { font: 400 13px/1.6 var(--f-mono); color: var(--muted); border-top: 1px 
       <div class="tag">Eq. 7</div>
       <div class="body">
         <div class="eq">\[ \frac{\partial s_t}{\partial\theta}=\sum_{i=1}^{t}\Big[\class{c-dyn}{\Big(\prod_{j=i+1}^{t}\frac{\partial s_j}{\partial s_{j-1}}\Big)\frac{\partial s_i}{\partial a_{i-1}}}\;\class{c-net}{\frac{\partial a_{i-1}}{\partial\theta}}\Big] \]</div>
-        <p>Every earlier action changed today's state. Each one is carried forward by one <span class="dyn">dynamics Jacobian</span> (a matrix of slopes) per step.</p>
+        <p>Every earlier action changed the current state. Each one is carried forward by one <span class="dyn">dynamics Jacobian</span> (a matrix of slopes) per step.</p>
         <div class="example"><span class="c"># t = 2: two actions, two terms</span>
 ∂s₂/∂θ = (∂s₂/∂a₁)(∂a₁/∂θ)  +  (∂s₂/∂s₁)(∂s₁/∂a₀)(∂a₀/∂θ)
          <span class="c">last action, direct</span>    <span class="c">first action, carried through one step</span></div>
@@ -430,7 +430,7 @@ footer { font: 400 13px/1.6 var(--f-mono); color: var(--muted); border-top: 1px 
 <section>
   <div class="sec-head"><div class="eyebrow">§ III-C · The simulator</div><h2>What sits inside the dynamics block</h2></div>
   <div class="vs">
-    <div><span class="k">Earlier work, point mass</span><p>The policy's acceleration command moves a dot directly. No attitude, no motors, no delay.</p></div>
+    <div><span class="k">Earlier work, point mass</span><p>The policy's acceleration command moves a dot directly. The model has no attitude, motors or delay.</p></div>
     <div><span class="k dyn">This paper, 6-DOF</span><p>State \(s=\{\mathbf p,\mathbf q,\mathbf v,\boldsymbol\Omega\}\): position, orientation, velocity, angular velocity. Action \(a=\{\boldsymbol\Omega^d,f^d\}\): 3 desired body rates and 1 thrust. The command passes through seven stages before the drone moves.</p></div>
   </div>
   <ol class="chain">
@@ -510,7 +510,7 @@ r_a = -(1.0 - 0.5 - 0.15)² × 4 = -(0.35)² × 4 = -0.49</div>
 <section>
   <div class="sec-head"><div class="eyebrow">§ III-E · Gradient field reshaping</div><h2>Teach it to steer, not to brake</h2></div>
   <div class="prose">
-    <p>The distance reward pushes the drone straight away from the nearest obstacle point. This is the same push an <dfn>ESDF</dfn> gives (Euclidean signed distance field: a map of distance to the nearest obstacle). Head-on, that push is exactly backward, so the policy learns to brake. The fix: rotate the nearest point by an angle \(\Delta a\) before computing the reward.</p>
+    <p>The distance reward pushes the drone straight away from the nearest obstacle point. This is the same push an <dfn>ESDF</dfn> gives (Euclidean signed distance field: a map of distance to the nearest obstacle). Head-on, that push is exactly backward, so the policy learns to brake. The fix is to rotate the nearest point by an angle \(\Delta a\) before computing the reward.</p>
   </div>
   <div class="split">
     <figure>
@@ -727,7 +727,7 @@ u = 0.5  →  v = sqrt(4 + 0.5 × 96) = sqrt(52) = 7.2 m/s     <span class="c">#
   <div class="sec-head"><div class="eyebrow">§ V · Limits</div><h2>What to keep in mind</h2></div>
   <ul class="tight">
     <li><b>No route planning.</b> It dodges what it sees but cannot solve a maze. The authors suggest using it as a safety layer under a planner that supplies the direction.</li>
-    <li><b>Baselines ran in their own simulators.</b> All methods saw the same rendered scenes, but each baseline kept its native dynamics and controller stack. The comparison is fair to them, yet not one identical physics engine.</li>
+    <li><b>Baselines ran in their own simulators.</b> All methods saw the same rendered scenes, but each baseline kept its native dynamics and controller stack. The comparison is fair to them, but the physics engines are not identical.</li>
     <li><b>It still needs a state estimate.</b> Velocity and orientation come from visual-inertial odometry on the drone.</li>
     <li><b>Two printed formulas look off</b> (Eq. 17 and Eq. 24, noted above). Check the released code before reimplementing.</li>
   </ul>

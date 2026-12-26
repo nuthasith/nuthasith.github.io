@@ -430,7 +430,7 @@ window.MathJax = {
 <section id="policy">
 <div class="sec-h"><span class="num">01</span><h2>The policy: depth image in, thrust out</h2></div>
 <p class="take">One small network maps a depth image and four state inputs straight to a command, 15 times a second.
-No map, no planner, no onboard solver.</p>
+It uses no map, planner or onboard solver.</p>
 
 <figure class="fig">
 <div class="scroll">
@@ -511,7 +511,7 @@ No map, no planner, no onboard solver.</p>
 <!-- ============================================================ -->
 <section id="training">
 <div class="sec-h"><span class="num">02</span><h2>Training through the simulator</h2></div>
-<p class="take">Every simulator step has derivatives. So training can trace a bad flight back to the exact commands
+<p class="take">Every simulator step has derivatives, so training can trace a bad flight back to the exact commands
 that caused it, instead of guessing from noisy scores as reinforcement learning does.</p>
 
 <figure class="fig">
@@ -555,7 +555,7 @@ reaches earlier commands. This is back-propagation through time (BPTT).</figcapt
 </div>
 
 <h3>How far back does a loss reach?</h3>
-<p>Gradient decay keeps 150 backward steps stable. The cost: a loss more than about 3 s after a command barely
+<p>Gradient decay keeps 150 backward steps stable, but a loss more than about 3 s after a command barely
 changes it.</p>
 <figure class="fig">
   <div class="chart scroll" id="decay-chart"></div>
@@ -770,8 +770,8 @@ the camera misses the space the drone is flying into.</p>
 </div>
 <figcaption>Blue wedge: the depth camera's view. A low-pass filter turns the heading gradually, so the nose trails sharp turns.</figcaption>
 </figure>
-<div class="note"><b>Read the ablation with this in mind.</b>
-<p>The paper's "TOA" setting adds the TOA loss and this yaw rule together, so its gain covers both. TOA's detours are exactly the
+<div class="note"><b>The ablation tests TOA and yaw together.</b>
+<p>The paper's "TOA" setting adds the TOA loss and this yaw rule, so its gain covers both. TOA's detours are exactly the
 flights that would enter a blind spot with a goal-facing nose.</p></div>
 </section>
 
@@ -779,7 +779,7 @@ flights that would enter a blind spot with a goal-facing nose.</p></div>
 <section id="cbf">
 <div class="sec-h"><span class="num">05</span><h2>CBF loss: slow down before it is too late</h2></div>
 <p class="take">Cap the speed toward the nearest obstacle at gain × clearance. The closer the obstacle, the lower the cap.
-Sliding past sideways is free.</p>
+Sideways motion is not limited.</p>
 <figure class="fig">
 <div class="scroll">
 <svg viewBox="0 0 640 250" role="img" aria-label="Barrier geometry: the part of the drone's velocity that points at the nearest obstacle is the closing speed; it must not exceed k times the clearance h to the safety boundary">
@@ -1156,7 +1156,7 @@ Each SITL trial pairs with the Python trial of the same seed.</p>
     <tr><td>Large obstacles</td><td class="n">90 / 90 %</td><td class="n">100 / 100 %</td><td class="n">100 / 100 %</td><td class="n">90 / 100 %</td><td class="n">4.33 / 4.17</td></tr>
   </tbody>
 </table></div>
-<p class="hint">A second simulator, not a flight test. Still to do: onboard integration, hardware timing checks, real flights.</p>
+<p class="hint">SITL is a second simulator, not a flight test. Still to do: onboard integration, hardware timing checks, real flights.</p>
 </section>
 
 <!-- ============================================================ -->

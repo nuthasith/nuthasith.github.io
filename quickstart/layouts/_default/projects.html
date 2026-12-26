@@ -2,27 +2,29 @@
 {{ define "content" }}
 <div class="page projects-page">
   <h1>Projects</h1>
-  {{- $projects := slice .Params.featured -}}
-  {{- range .Params.designs -}}{{- $projects = $projects | append . -}}{{- end -}}
   <div class="project-grid">
-    {{- range $index, $project := $projects }}
-    {{- /* append keeps the camelCase imageAlt key in [[designs]] entries, but .imageAlt looks up "imagealt", so match it case-insensitively. */}}
-    {{- $alt := "" }}{{ range $key, $value := $project }}{{ if eq (lower $key) "imagealt" }}{{ $alt = $value }}{{ end }}{{ end }}
-    <article class="project-design" aria-labelledby="project-title-{{ $index }}">
+    {{- range $index, $project := .Params.designs }}
+    {{- $id := printf "project-title-%d" $index }}
+    <article class="project-design" aria-labelledby="{{ $id }}">
       {{- with .video }}
-      {{- /* Links so the video still opens on YouTube without JavaScript. */}}
-      <a class="project-preview is-video" href="https://www.youtube.com/watch?v={{ . }}" data-video-open data-video-id="{{ . }}" data-video-title="{{ $project.title }}" aria-label="Watch the {{ $project.title }} video">
-        <img src="{{ $project.poster }}" alt="{{ $alt }}" width="960" height="720" loading="lazy">
+      {{- /* Links, so the video still opens on YouTube without JavaScript. */}}
+      {{- $url := printf "https://www.youtube.com/watch?v=%s" . }}
+      <a class="project-preview is-video" href="{{ $url }}" data-video-id="{{ . }}" data-video-title="{{ $project.title }}" aria-label="Watch video: {{ $project.title }}">
+        <img src="{{ $project.poster }}" alt="{{ $project.alt }}" width="960" height="720" loading="lazy">
       </a>
-      <div class="project-design-title"><h2 id="project-title-{{ $index }}">{{ $project.title }}</h2><a class="project-view" href="https://www.youtube.com/watch?v={{ . }}" data-video-open data-video-id="{{ . }}" data-video-title="{{ $project.title }}">Watch video<span class="project-sr-only">: {{ $project.title }}</span></a></div>
+      <div class="project-design-title"><h2 id="{{ $id }}">{{ $project.title }}</h2><a class="project-view" href="{{ $url }}" data-video-id="{{ . }}" data-video-title="{{ $project.title }}">Watch video<span class="project-sr-only">: {{ $project.title }}</span></a></div>
+      {{- else with .link }}
+      <a class="project-preview" href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-label="Project page: {{ $project.title }} (opens in a new tab)">
+        <img src="{{ $project.poster }}" alt="{{ $project.alt }}" width="960" height="684" loading="lazy">
+      </a>
+      <div class="project-design-title"><h2 id="{{ $id }}">{{ $project.title }}</h2><a class="project-view" href="{{ . }}" target="_blank" rel="noopener noreferrer">Project page<span class="project-sr-only">: {{ $project.title }} (opens in a new tab)</span></a></div>
       {{- else }}
-      <button class="project-preview" type="button" data-model-open data-model-src="{{ .model }}" data-model-title="{{ .title }}" data-model-poster="{{ .poster }}" aria-label="View {{ .title }} in 3D">
-        <img src="{{ .image | default .poster }}" alt="{{ $alt }}" {{ if .image }}width="1128" height="710" fetchpriority="high"{{ else }}width="960" height="684" loading="lazy"{{ end }}>
+      <button class="project-preview" type="button" data-model-src="{{ .model }}" data-model-title="{{ .title }}" data-model-poster="{{ .poster }}" aria-label="View in 3D: {{ .title }}">
+        <img src="{{ .photo | default .poster }}" alt="{{ .alt }}" {{ if .photo }}width="1128" height="710" fetchpriority="high"{{ else }}width="960" height="684" loading="lazy"{{ end }}>
       </button>
-      <div class="project-design-title"><h2 id="project-title-{{ $index }}">{{ .title }}</h2><button class="project-view" type="button" data-model-open data-model-src="{{ .model }}" data-model-title="{{ .title }}" data-model-poster="{{ .poster }}">View in 3D<span class="project-sr-only">: {{ .title }}</span></button></div>
+      <div class="project-design-title"><h2 id="{{ $id }}">{{ .title }}</h2><button class="project-view" type="button" data-model-src="{{ .model }}" data-model-title="{{ .title }}" data-model-poster="{{ .poster }}">View in 3D<span class="project-sr-only">: {{ .title }}</span></button></div>
       {{- end }}
       {{- with .story }}<a class="project-context" href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $project.context }}<span class="project-sr-only"> (opens in a new tab)</span></a>{{ end }}
-      {{- with .contribution }}<p class="project-contribution">{{ . }}</p>{{ end }}
     </article>
     {{- end }}
   </div>
@@ -33,5 +35,4 @@
   <div id="project-model-stage" class="project-model-stage"></div>
   <div class="project-model-footer"><p id="project-model-status" role="status" aria-live="polite"></p><a id="project-model-external" class="project-view" href="#" target="_blank" rel="noopener noreferrer" hidden>Open on YouTube</a><button id="project-model-retry" class="project-view" type="button" hidden>Try again</button></div>
 </dialog>
-{{- partial "comment.html" . -}}
 {{ end }}

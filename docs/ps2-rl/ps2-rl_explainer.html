@@ -323,10 +323,10 @@ window.MathJax = {
     <div class="eq">
       <div class="body">\[ \class{c-base}{\pi_{\mathcal B}(x)} = u^\star - K\,(x - x^\star), \qquad \class{c-base}{\mathcal B} = \{\, x : (x-x^\star)^{\!\top} P\,(x-x^\star) \le c_{\mathcal B} \,\} \]</div>
       <div class="num">Thm 4.1</div>
-      <div class="say">An LQR controller and a small ellipsoid around an equilibrium \(x^\star\). <b>Unicycle:</b> \(\mathcal B\) spans \(|y| \le 0.21\) m while the lane is \(|y| \le 1.8\) m. The base set is tiny; the backup does the stretching.</div>
+      <div class="say">An LQR controller and a small ellipsoid around an equilibrium \(x^\star\). <b>Unicycle:</b> \(\mathcal B\) spans \(|y| \le 0.21\) m while the lane is \(|y| \le 1.8\) m. The base set is tiny; running the backup extends it to a larger safe set.</div>
     </div>
   </div>
-  <p class="note">Bonus: the safety rule can be written as it is (altitude \(p_z \le 3\) m), even though thrust and body rates act on altitude only through several integrations. The rollout already carries that chain, so no high-order CBF is needed.</p>
+  <p class="note">The safety rule can be written as it is (altitude \(p_z \le 3\) m), even though thrust and body rates act on altitude only through several integrations. The rollout already includes those integrations, so no high-order CBF is needed.</p>
 </section>
 
 <!-- 4 -->
@@ -448,7 +448,7 @@ window.MathJax = {
     <div class="eq">
       <div class="body">\[ \class{c-safe}{\mathbb K_{\rm BCBF}(x)} = \left\{ u \in \mathcal U \;:\; \begin{aligned} & D^{\mathcal S}_{t'}(x,u) + \alpha_{\mathcal S}\big(h_{\mathcal S}(\Phi_{\pi_b}(x,t'))\big) \ge 0 \quad \text{for all } t' \in [0,T] \\ & D^{\mathcal B}_{T}(x,u) + \alpha_{\mathcal B}\big(h_{\mathcal B}(\Phi_{\pi_b}(x,T))\big) \ge 0 \end{aligned} \right\} \]</div>
       <div class="num">(6)</div>
-      <div class="say"><b>In words:</b> the input \(u\) may shrink a margin along the planned backup path only as fast as that margin can afford. Big margin, more freedom. Margin at 0, no shrinking at all.</div>
+      <div class="say"><b>In words:</b> the input \(u\) may shrink a margin along the planned backup path only as fast as the size of that margin allows. A big margin leaves more freedom, and a margin at 0 may not shrink at all.</div>
     </div>
     <div class="eq">
       <div class="body">\[ D^{\mathcal S}_{t'}(x,u) = \nabla h_{\mathcal S}\big(\Phi(x,t')\big)^{\!\top} \Big[\, \Psi(x,t')\,\big(f(x) + g(x)\,\class{c-task}{u}\big) - f_{\pi_b}\big(\Phi(x,t')\big) \Big], \qquad \Psi(x,t') = \frac{\partial\, \Phi_{\pi_b}(x,t')}{\partial x} \]</div>
@@ -500,7 +500,7 @@ window.MathJax = {
     <div class="eq">
       <div class="body">\[ \pi^{\phi}_{\rm PS2}(x) = \mathcal P_{\rm CIL}(\pi_\phi)(x) = \arg\min_{u}\ \big\| u - \class{c-task}{\pi_\phi(x)} \big\|_2^2 \quad \text{s.t.}\quad u \in \class{c-safe}{\mathbb K_{\rm BCBF}(x)} \]</div>
       <div class="num">(13, 14)</div>
-      <div class="say">A <b>QP</b> (squared cost, straight-line limits). The constrained problem (5) becomes plain RL over \(\phi\): the constraint lives inside the policy.</div>
+      <div class="say">A <b>QP</b> (squared cost, straight-line limits). The constrained problem (5) becomes plain RL over \(\phi\), because the constraint is now part of the policy.</div>
     </div>
     <div class="eq">
       <div class="body">\[ M = (N+1)\,n_{\mathcal S} + n_{\mathcal B} + 2m \]</div>
@@ -518,7 +518,7 @@ window.MathJax = {
     <div class="part t">
       <div class="eyebrow">Theorem 4.4</div>
       <h3>Still expressive</h3>
-      <p>The projected network can approximate any continuous policy that obeys the constraints. The layer does not cap what can be learned.</p>
+      <p>The projected network can approximate any continuous policy that obeys the constraints, so the layer does not cap what can be learned.</p>
     </div>
     <div class="part b">
       <div class="eyebrow">Theorem 4.2</div>
@@ -600,7 +600,7 @@ window.MathJax = {
           <tr class="ours"><td>PS2 (trained through the layer)</td><td class="n ok">100%</td><td class="n">0.50</td></tr>
         </tbody>
       </table>
-      <p class="note">The layer gives the safety. Training through it gives the performance: 45% lower error than bolting the same layer onto a plain policy. Best single seed, Table 12.</p>
+      <p class="note">The layer gives the safety. Training through it improves the tracking, with 45% lower error than adding the same layer to a plain policy afterwards. Best single seed, Table 12.</p>
     </div>
   </div>
 
@@ -627,8 +627,8 @@ window.MathJax = {
     <li><b>Exact model needed.</b> The guarantee assumes known, noise-free dynamics \(\dot x = f(x) + g(x)u\) (or a differentiable simulator). Model error and disturbances are future work.</li>
     <li><b>Simulation only.</b> No hardware flights yet, and no camera or sensor-based constraints.</li>
     <li><b>Start inside \(\mathcal C_T\).</b> From a state the backup cannot recover from, nothing is promised.</li>
-    <li><b>The layer stays on forever.</b> The network alone is not safe (0% without it). Every control step runs a \(T\)-second rollout and a QP.</li>
-    <li><b>The base set is still hand-work.</b> You need an equilibrium, an LQR gain and a small ellipsoid you can verify.</li>
+    <li><b>The layer has to stay on.</b> The network alone is not safe (0% without it). Every control step runs a \(T\)-second rollout and a QP.</li>
+    <li><b>The base set is still made by hand.</b> You need an equilibrium, an LQR gain and a small ellipsoid you can verify.</li>
     <li><b>Phase II is slow.</b> About 13 hours for the quadrotor, because every training step solves QPs.</li>
   </ul>
 </section>

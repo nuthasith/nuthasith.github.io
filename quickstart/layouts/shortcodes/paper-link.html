@@ -1,7 +1,6 @@
 {{- /* Inline SVG so the logo follows the link color in light and dark mode */ -}}
 {{- $type := .Get "type" -}}
-{{- /* viewBox is cropped to the drawing; the stock square box makes the IEEE logo tiny.
-       No "text" means the logo already spells the name. "file" is a logo the theme lacks (assets/icons/). */ -}}
+{{- /* Each viewBox is cropped to the logo. No "text" means the logo already spells the name. */ -}}
 {{- $link := index (dict
     "arxiv" (dict "name" "arXiv" "text" "arXiv" "viewBox" "2.85 0 18.3 24")
     "ieee" (dict "name" "IEEE Xplore" "viewBox" "0 8.5 24 7")

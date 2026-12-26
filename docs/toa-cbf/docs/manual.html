@@ -345,7 +345,7 @@ Ubuntu 22.04, Python 3.10.12, GeForce RTX 5080 16 GB (<code>sm_120</code>), driv
 <section id="install">
 <h2><span class="num">03</span>Install and check the setup</h2>
 <p>Five steps set up and check the workstation. It works when the check reports <code>backend cuda</code> and the tests report
-<code>41 passed</code>. Already in this repository? Do steps 1–2, then run the setup script here.</p>
+<code>41 passed</code>. If you are already in this repository, do steps 1–2, then run the setup script here.</p>
 <ol class="steps">
 <li><div>
   <h4>Check the driver</h4>
@@ -427,7 +427,7 @@ python scripts/setup/check_install.py</pre></div>
   the ground can hit 100,000 m or more away, where float32 round-off alone exceeds it. They also made an older check
   line, <code>max |cuda - torch| = 3.59e+03 m</code>, look alarming. The test and the check line now compare relative differences.</p>
   <p>A later review found that a module alias from <code>toanav/backend.py</code> made the full suite compare the
-  fallback with itself. Fixed: the test now asserts that it uses the real extension.</p>
+  fallback with itself. This is fixed, and the test now asserts that it uses the real extension.</p>
   </details>
 </div></li>
 </ol>
@@ -601,7 +601,7 @@ less accurate (<a href="#choices-jfa">why</a>).</p>
 minute, or seconds with a warm Inductor on-disk cache. So the first log line, after 25 iterations, may show about 3.2 s/it:
 a one-time compile, not a hang.</p>
 <details class="technical-detail">
-<summary>Why compiling matters: compiled and eager rollout timings</summary>
+<summary>Compiled and eager rollout timings</summary>
 <p>One 150-step rollout plus backward pass (B = 64): compiled charpi 0.105 s, eager charpi 3.6 s, plain
 <code>env.run</code> 0.015 s. Uncompiled, kernel launches dominate, adding about 4 s per rollout.</p>
 </details>
@@ -775,7 +775,7 @@ randomizes drag, delay and thrust error as in training; for charpi, within the c
 <h3 id="local-results">Local results (2026-10-03)</h3>
 <p><strong>The paper's ordering is not reproduced: on the point mass, TOA + CBF did not beat the DiffPhys baseline.
 In the charpi simulation, training on charpi raised SR.</strong> The paper's TOA + CBF advantage was a claim to test
-here, not a given. Our simulator, trees, depth and vehicle differ from Flightmare.</p>
+here. Our simulator, trees, depth and vehicle differ from Flightmare.</p>
 <p>All five methods trained for 50,000 iterations on the RTX 5080, one seed each. Training times from the logged
 per-iteration averages: charpi 15.47 h, TOA + CBF 13.69 h, TOA 13.33 h, Distance 2.23 h. The whole queue, with the
 DiffPhys baseline, evaluation and export, took about 47 h (<a href="#overview">status</a>).</p>
@@ -871,7 +871,7 @@ spacing) on each plant:</p>
 </table></div>
 <p>Cells: SR / collisions out of 40. Collisions roughly tripled on the slower charpi model, which motivated training on
 charpi.</p>
-<div class="dev"><span class="tag">Caveat</span>Not a result about trained policies. These policies had only 300
+<div class="dev"><span class="tag">Caveat</span>This is not a result about trained policies. These policies had only 300
 iterations (far from trained) and one seed, and were measured before the final review fixes to the charpi code. A 300-iteration charpi-trained policy (final
 code) scores 0 % SR at 3–9 m/s, almost all time-outs at about 1 m/s, as expected this early. The final-code, 50,000-iteration
 <a href="#local-results">local results</a> supersede these numbers.</div>
@@ -1079,7 +1079,7 @@ obstacles, do the opposite.</p>
 (<code>toanav/geometry.scene_sdf</code>) holds the ground plane z = −1 m beside the primitives, and training starts
 0.4–1.5 m above it. With d<sub>act</sub> = 1.5 m, every point on the start → goal lines is within the activation distance
 (69 % without the ground). The CBF also caps descent speed near the ground at k·h.</p>
-<p>The paper does not say whether its obstacle set includes the ground. This is an observation only: no code change, no flag.</p>
+<p>The paper does not say whether its obstacle set includes the ground. This is an observation only; the code was not changed and has no flag for it.</p>
 </details>
 
 <details class="technical-detail">
@@ -1130,7 +1130,7 @@ collision radius 0.15 m and clearance margin m = 0.2 m.</p>
 </details>
 
 <h3 id="choices-charpi">Choices for the charpi simulation</h3>
-<p>Charpi goes beyond the paper. The paper’s point mass follows an acceleration command through a first-order lag.
+<p>Charpi is not in the paper. The paper’s point mass follows an acceleration command through a first-order lag.
 Charpi takes throttle + body-rate commands, so an attitude controller sits between policy and plant.
 The plant flies the drone; a simpler surrogate supplies the gradient (<a href="#train-charpi">how training uses them</a>).</p>
 

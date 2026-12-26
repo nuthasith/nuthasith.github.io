@@ -1,15 +1,12 @@
 baseURL = 'https://nuthasith.github.io/'
 languageCode = 'en-us'
 title = 'Nuthasith G.'
-description = ""
 theme = 'hugo_theme_LoveIt'
-
-gitRepo = "https://github.com/nat9dai"
-images = ["/logo.png"]
+disableKinds = ['taxonomy', 'term', 'rss']
 
 [params]
     visitorWorkerURL = "https://visitor-tracker.nuthasith-g.workers.dev"
-    description = "Nuthasith Gerdpratoom — PhD student in Electrical and Computer Engineering at NUS. Research, publications, and engineering projects."
+    description = "Nuthasith Gerdpratoom is a PhD student in Electrical and Computer Engineering at NUS. Publications, robotics projects, awards and CV."
 
 [params.app]
     title = "Nuthasith Gerdpratoom"
@@ -20,11 +17,9 @@ images = ["/logo.png"]
 [params.author]
     name = "Nuthasith Gerdpratoom"
     email = "nuthasith@u.nus.edu"
-    link = "https://www.linkedin.com/in/nuthasith-gerdpratoom/"
 
 [params.home.profile]
     typeit = false
-    # gravatarEmail = "nuthasith.g@gmail.com"
     avatarURL = "images/drone.jpg"
     title = "Nuthasith Gerdpratoom<br>ゲドプラトーム ナタシット<br>ณัฐสิทธิ์ เกิดประทุม"
     subtitle = "PhD student in Electrical and Computer Engineering<br>National University of Singapore"
@@ -47,6 +42,12 @@ images = ["/logo.png"]
     [params.social.Alphaxiv.icon]
       src = "https://cdn.jsdelivr.net/npm/simple-icons@16.38.1/icons/alphaxiv.svg"
 
+# The site has no code blocks or share buttons, so skip their scripts.
+[params.page.code]
+    copy = false
+[params.page.share]
+    enable = false
+
 [params.footer]
     copyright = false
     author = false
@@ -57,14 +58,14 @@ images = ["/logo.png"]
     url = "/about/"
     weight = 1
   [[menu.main]]
-    name = "Publications"
-    url = "/publications/"
-    weight = 2
-  [[menu.main]]
     name = "Awards"
     url = "/awards/"
     weight = 2
   [[menu.main]]
+    name = "Publications"
+    url = "/publications/"
+    weight = 3
+  [[menu.main]]
     name = "Projects"
     url = "/projects/"
-    weight = 3
+    weight = 4

@@ -169,15 +169,15 @@ window.MathJax = {
 <header>
   <div class="eyebrow">Primer for newcomers · humanoid series, part 2</div>
   <h1>Puppeteer: a world model that pulls the strings</h1>
-  <p class="lede">A second paper explained the same way: diagrams first, every equation with a worked number. It reuses the basics from the <a href="https://claude.ai/artifact/BYuKBokDqU3iB1s2P6PBYR">SuperMimic primer</a> (the RL loop, rewards, PD control), so read that one first if those are new.</p>
+  <p class="lede">This page reuses the basics from the <a href="supermimic-primer.html">SuperMimic primer</a> (the RL loop, rewards, PD control), so read that one first if those are new.</p>
 
   <div class="tldr">
     <div class="k">The paper</div>
-    <div><p>Two world-model agents stacked. A low-level <b>tracker</b> learns once to make a 56-joint simulated humanoid follow 5 target points (head, hands, feet) taken from human motion. A high-level <b>puppeteer</b> looks at a 64×64 camera image and decides where those 5 points go next. It earns about the same reward as a flat baseline, but people rated its motion more natural 97.8% of the time.</p></div>
+    <div><p>Puppeteer stacks two world-model agents. A low-level <b>tracker</b> learns once to make a 56-joint simulated humanoid follow 5 target points (head, hands, feet) taken from human motion. A high-level <b>puppeteer</b> looks at a 64×64 camera image and decides where those 5 points go next. It earns about the same reward as a flat baseline, but people rated its motion more natural 97.8% of the time.</p></div>
     <div class="k">Its world model</div>
     <div><p>TD-MPC2: squeeze the state into a short vector \(z\), predict the next \(z\), the reward and the value, and never rebuild the image. Actions come from <b>planning</b>: try 512 candidate plans inside the model at every step and keep the best.</p></div>
-    <div class="k">The lesson</div>
-    <div><p>Split “how to move the body” from “where to go”. One body skill, learned from human motion, is reused for every task and keeps the motion human-like without hand-tuned style rewards.</p></div>
+    <div class="k">Why split control</div>
+    <div><p>Separating “how to move the body” from “where to go” lets one body skill, learned from human motion, be reused for every task. That skill keeps the motion human-like without hand-tuned style rewards.</p></div>
   </div>
 
   <figure>
@@ -249,7 +249,7 @@ window.MathJax = {
       <text x="330" y="270" text-anchor="middle" class="s">next body state qₜ₊₁</text>
     </svg>
     </div>
-    <figcaption><span class="fig-no">Fig 1.1</span>Two agents, one loop. The puppeteer turns pixels into 15 numbers. The tracker turns those 15 numbers plus the body state into 56 joint actions. Both act at the same rate, one command per control step.</figcaption>
+    <figcaption><span class="fig-no">Fig 1.1</span>The puppeteer turns pixels into 15 numbers. The tracker turns those 15 numbers plus the body state into 56 joint actions. Both act at the same rate, one command per control step.</figcaption>
   </figure>
 
   <div class="eq">
@@ -299,7 +299,7 @@ window.MathJax = {
   </div>
   <div class="ex">The puppeteer picks 15 numbers instead of 56. A command like “right foot 0.3 m further forward” is enough; the tracker works out how hip, knee and ankle must move to make it happen.</div>
 
-  <h3>Idea 2 · A latent world model that never draws pictures</h3>
+  <h3>Idea 2 · A latent world model that never rebuilds the image</h3>
   <p>Both agents use the same world-model design, <b>TD-MPC2</b>. It encodes the state into a latent vector \(z\) (a short learned summary, 512 numbers here) and predicts everything in that space. It never tries to reconstruct the image. This style is called <b>JEPA-like</b> or <b>decoder-free</b>.</p>
 
   <figure>
@@ -371,7 +371,7 @@ window.MathJax = {
   </div>
 
   <h3>Idea 3 · Planning: try many futures, act on the best</h3>
-  <p>TD-MPC2 does not just run a policy network. At every control step it plans with <b>MPPI</b> (model predictive path integral), a sampling search: guess many short action sequences, score them in the world model, move the guess toward the best ones, repeat, then do only the first action.</p>
+  <p>At every control step TD-MPC2 plans with <b>MPPI</b> (model predictive path integral), a sampling search: guess many short action sequences, score them in the world model, move the guess toward the best ones, repeat, then do only the first action.</p>
 
   <figure>
     <div class="scroll">
@@ -446,7 +446,7 @@ window.MathJax = {
     \[ \Omega_i = e^{\tau\,(J_i - \max_j J_j)}, \qquad \mu = \frac{\sum_i \Omega_i\, a^{(i)}}{\sum_i \Omega_i}, \qquad \sigma = \sqrt{\frac{\sum_i \Omega_i\,\big(a^{(i)}-\mu\big)^2}{\sum_i \Omega_i}}, \qquad \tau = 0.5 \]
   </div>
   <div class="ex">Two elites score \(J = 10\) and \(J = 8\). Weights: \(e^{0} = 1\) and \(e^{-1} = 0.37\). The new mean is 73% plan 1 and 27% plan 2, and the spread shrinks to cover just these two.</div>
-  <div class="ex vs">SuperMimic used its world model during training only: it backpropagated through 32 imagined steps, then the policy acted alone in 1 forward pass. TD-MPC2 searches inside its model every time it acts. Slower per step, but it can fix a mediocre policy on the fly.</div>
+  <div class="ex vs">SuperMimic used its world model during training only: it backpropagated through 32 imagined steps, then the policy acted alone in 1 forward pass. TD-MPC2 searches inside its model every time it acts. That is slower per step, but it can fix a mediocre policy on the fly.</div>
 </section>
 
 <!-- ============ PART 2 ============ -->
@@ -547,7 +547,7 @@ window.MathJax = {
       <text x="520" y="216" text-anchor="middle" class="s">planning used at which level (else policy prior)</text>
     </svg>
     </div>
-    <figcaption><span class="fig-no">Fig 2.2</span>Two ablations from the paper, bars to scale (normalized scores, %). Left: more motion clips give a better tracker. Right: planning at both levels is what makes the system work; drop it at either level and scores collapse.</figcaption>
+    <figcaption><span class="fig-no">Fig 2.2</span>Two ablations from the paper, bars to scale (normalized scores, %). Left: more motion clips give a better tracker. Right: the system needs planning at both levels; drop it at either level and scores collapse.</figcaption>
   </figure>
 
   <div class="tbl">
@@ -683,11 +683,11 @@ window.MathJax = {
     <li><b>Watch the robot, not just the return.</b> Rolling up stairs scored better than walking. Always look at rollouts, and measure something about style (torso height, falls) next to the reward.</li>
     <li><b>Use human motion as the style prior.</b> Instead of writing rewards for “be graceful”, learn a tracker from mocap and let task reward act only through it.</li>
     <li><b>Pick a readable interface between levels.</b> 5 body points in 3D is small, easy to inspect, and works for any task. Learned embeddings are harder to debug.</li>
-    <li><b>Mix old data with fresh play.</b> Offline logs alone: 6.2% of clips tracked. Half and half: 88.3%.</li>
+    <li><b>Mix old data with fresh play.</b> Trained on offline logs alone, the tracker followed 6.2% of clips; on a half-and-half mix, 88.3%.</li>
     <li><b>Model falls explicitly.</b> A termination head, softened during planning, kept the baseline from degenerate crawling.</li>
-    <li><b>In high dimensions, planning pays.</b> Planning at both levels: 43.0. Policy networks alone: 1.6.</li>
+    <li><b>Planning helps in high dimensions.</b> Planning at both levels scored 43.0; policy networks alone scored 1.6.</li>
   </ol>
-  <p>For the general checklist (dynamics, frames, domain randomization, hardware safety) see Part 4 of the <a href="https://claude.ai/artifact/BYuKBokDqU3iB1s2P6PBYR#before">SuperMimic primer</a>.</p>
+  <p>For the general checklist (dynamics, frames, domain randomization, hardware safety) see Part 4 of the <a href="supermimic-primer.html#before">SuperMimic primer</a>.</p>
 </section>
 
 <section class="part" id="glossary">

@@ -168,7 +168,7 @@ window.MathJax = {
   <div class="eyebrow">RSS 2026 · arXiv 2602.10111 · UZH Robotics and Perception Group</div>
   <h1>Learning Agile Quadrotor Flight in the Real World</h1>
   <div class="authors">Yunfan Ren, Zhiyuan Zhu, Jiaxu Xing, Davide Scaramuzza</div>
-  <p class="lede">A drone starts with a slow, safe policy and teaches itself to fly fast while it flies. It learns what its physics model gets wrong, retrains the controller in a few seconds, and speeds up the reference trajectory until tracking error says stop. No precise system identification and no offline sim-to-real retraining.</p>
+  <p class="lede">A drone starts with a slow, safe policy and teaches itself to fly fast while it flies. It learns what its physics model gets wrong, retrains the controller in a few seconds, and speeds up the reference trajectory until tracking error nears a limit. It needs no precise system identification and no offline sim-to-real retraining.</p>
   <div class="stats">
     <div class="stat r"><b>2.0 → 7.3 m/s</b><span>peak speed on the line shuttle, same drone, same task</span></div>
     <div class="stat s"><b>≈ 100 s</b><span>of real flight time to get there (12 policy updates)</span></div>
@@ -317,7 +317,7 @@ window.MathJax = {
 
 <section id="rash">
   <div class="sec-head"><div class="eyebrow">§ III-B</div><h2>RASH-BPTT: short rollouts anchored to reality</h2></div>
-  <p class="prose"><b>BPTT</b> (backpropagation through time): run the differentiable simulator forward, then let autodiff send the reward gradient back through every step into the policy weights. A long rollout lets model errors pile up, and the policy learns to exploit them. Fix: start each rollout at a real measured state and stop after \(H\) steps.</p>
+  <p class="prose"><b>BPTT</b> (backpropagation through time): run the differentiable simulator forward, then let autodiff send the reward gradient back through every step into the policy weights. A long rollout lets model errors pile up, and the policy learns to exploit them. The fix is to start each rollout at a real measured state and stop after \(H\) steps.</p>
 
   <div class="diagram" role="img" aria-label="Left: standard BPTT starts one long simulated rollout at the beginning, and it drifts far from the real path. Right: RASH-BPTT starts short simulated rollouts at real anchor states along the path, and each stays close to it.">
     <svg viewBox="0 0 760 290">
@@ -472,7 +472,7 @@ window.MathJax = {
   <div class="pair">
     <figure>
       <div class="mat"><img src="figs/fig5.png" alt="Paper Fig. 5: commanded body rates over 95 s for figure-8 and line shuttle; spikes reach the 6 rad/s limit line after about 30 to 40 s."></div>
-      <figcaption><span class="figno">Paper Fig. 5</span>Commanded body rates. After ~30–40 s the raw commands keep hitting the 6 rad/s cap. The drone is now limited by its command interface, not by caution.</figcaption>
+      <figcaption><span class="figno">Paper Fig. 5</span>Commanded body rates. After ~30–40 s the raw commands keep hitting the 6 rad/s cap. The drone is now limited by its command interface.</figcaption>
     </figure>
     <div class="stack">
       <div class="tablebox">

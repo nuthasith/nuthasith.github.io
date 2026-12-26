@@ -146,9 +146,6 @@ dl.gloss dd{margin:0; color:var(--muted)}
 
 ul.tight{padding-left:20px; margin:10px 0}
 ul.tight li{margin:5px 0}
-.callout{background:var(--priv-soft); border-radius:10px; padding:14px 18px; margin:22px 0}
-.callout h4{font-family:var(--f-mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--priv); margin:0 0 4px; font-weight:600}
-.callout p{margin:6px 0}
 footer{margin-top:64px; padding-top:16px; border-top:1px solid var(--line); font-size:14px; color:var(--muted)}
 @media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto !important} }
 html{scroll-behavior:smooth}
@@ -166,12 +163,12 @@ window.MathJax = {
 <header>
   <div class="eyebrow">Paper explainer · arXiv 2611.06908 · Apple · 4 Nov 2026</div>
   <h1>HALO: humanoid home skills learned entirely in simulation</h1>
-  <p class="lede">Hu et al., <em>Perceptive Humanoid Motion from Simulation</em>. Short text; the diagrams and equations carry the explanation. Figures marked “Paper Fig.” are taken from the paper; the rest are redrawn from its text and tables.</p>
+  <p class="lede">Hu et al., <em>Perceptive Humanoid Motion from Simulation</em>. Figures marked “Paper Fig.” are taken from the paper; the rest are redrawn from its text and tables.</p>
 
   <div class="tldr">
     <div class="k">What it does</div>
     <div><p>A Unitree G1 takes a request like “crouch under the table, then sit on the chair” and does it in a home it has never seen, using only its own cameras and onboard computers.</p></div>
-    <div class="k">The trick</div>
+    <div class="k">Training data</div>
     <div><p>Every training example is made in simulation: a motion diffusion model writes the movement, a procedural generator builds the room, a renderer makes the head-camera video. No teleoperation and no scan of the test room.</p></div>
     <div class="k">The stack</div>
     <div><p>A VLM picks the next subtask (~0.5 Hz) → a VLM + diffusion generator turns the RGB image into a 5 s whole-body plan (~3 Hz) → a depth-aware RL tracker follows it on the motors (50 Hz).</p></div>
@@ -486,7 +483,7 @@ window.MathJax = {
       <text x="430" y="275" class="m s">Deployed: the Phase 3 actor, TensorRT on the Jetson Orin NX, 50 Hz</text>
     </svg>
     </div>
-    <figcaption><span class="fig-no">Diagram D</span>Training one depth policy from scratch for all skills fails: reward scales differ and rendering depth slows early exploration. So: cheap privileged experts first (magenta = information only available in simulation), then copy them into a depth student, then fix the remaining gap with RL.</figcaption>
+    <figcaption><span class="fig-no">Diagram D</span>Training one depth policy from scratch for all skills fails: reward scales differ and rendering depth slows early exploration. HALO instead trains cheap privileged experts first (magenta = information only available in simulation), copies them into a depth student, then fixes the remaining gap with RL.</figcaption>
   </figure>
 
   <div class="eq">
@@ -589,7 +586,7 @@ window.MathJax = {
     <li><b>Ignored words.</b> A fine-tuned model learned “chair in view ⇒ sit” and ignored the command. Fix: black out the image in 30% of training samples.</li>
     <li><b>System ID.</b> Real motors gave 78–90% of the commanded stiffness with 25–30 ms delay. Fitting this cut joint tracking error from 26.9% to 10.1%.</li>
     <li><b>Carpet.</b> Feet sink 1–2 cm; a rigid-floor policy reads that as tilting and shuffles. Fix: randomize ground stiffness (1.3–6.5 kN/m) and friction.</li>
-    <li><b>What predicts real stability.</b> The action-rate penalty did; the raw sim reward barely did. Without it, ankles and wrists buzz audibly.</li>
+    <li><b>Predicting real stability.</b> The action-rate penalty predicted it; the raw sim reward barely did. Without the penalty, ankles and wrists buzz audibly.</li>
   </ul>
 </section>
 
@@ -598,17 +595,11 @@ window.MathJax = {
   <div class="eyebrow">Part 7</div>
   <h2>Limits</h2>
   <ul class="tight">
-    <li>A person still writes each new task: its prompts and keyframes. The skill list grows at human speed.</li>
+    <li>A person still writes the prompts and keyframes for each new task, which limits how fast the skill list can grow.</li>
     <li>No touch sensing. Once an object leaves the camera view, the policy has no sign it is still there.</li>
     <li>The tracker follows the plan without knowing its goal (e.g. “the box should end up there”).</li>
     <li>The orchestrator is a simple prompt loop; more skills will need a more capable agent.</li>
   </ul>
-
-  <div class="callout">
-    <h4>For SuperMimic-DVA</h4>
-    <p>HALO’s tracker is a depth-conditioned whole-body motion tracker: height-map experts distilled into a 48×84 depth student, then RL with depth in the loop. Removing depth costs 10 points on SIT (84 → 74). Its Table I claims it is the first system to pair a perceptive tracker with an onboard generated whole-body plan.</p>
-    <p>Add it next to DWP in the related-work and novelty checks.</p>
-  </div>
 </section>
 
 <footer>
