@@ -1483,7 +1483,7 @@ gradient is the surrogate's, and compares compiled GPU runs with eager ones.</p>
   <tbody>
     <tr><td>Port vs JAX</td><td><code>test_plant_matches_jax_reference</code>, on three fixtures: raw actions through
     <code>parse_action</code> must equal the JAX parser's output, then every plant state must match tick by tick within
-    1e-4. The adversarial fixture is a JAX recording with extreme states and actions chosen to hit every limit.
+    1e-4 plus 0.01 % of its value. The adversarial fixture is a JAX recording with extreme states and actions chosen to hit every limit.
     It must also reach the angular-acceleration ceiling, the inflow cutoff and action clipping.
     <code>test_tables_match_jax</code>: constants, fits, envelope, DR bands, <code>GATE_MAX_RATE_*</code>. The DR sampler
     covers each band.</td></tr>
@@ -1518,8 +1518,8 @@ inflow cutoff, bang-bang and out-of-range actions, a random plant state, per-col
 </ul>
 <p><code>scripts/charpi/charpi_reference.py</code> records them from the original <code>charpi_physics.py</code> in
 <code>~/apg/qpg-quad-jax</code> (<code>--qpg</code>). It needs Python ≥ 3.10 with JAX, e.g.
-<code>~/miniconda3/envs/jax_py312</code> (jax 0.7.2), not this repository's <code>.venv</code>: Python 3.9 cannot parse
-the file's <code>float | None</code> hints. To regenerate after a change in qpg-quad-jax:</p>
+<code>~/miniconda3/envs/jax_py312</code> (jax 0.7.2), not this repository's <code>.venv</code>: Python 3.9 raises a
+<code>TypeError</code> on the file's <code>float | None</code> hints. To regenerate after a change in qpg-quad-jax:</p>
 <div class="code"><pre>PY="env JAX_PLATFORMS=cpu $HOME/miniconda3/envs/jax_py312/bin/python"
 $PY scripts/charpi/charpi_reference.py                                     <span class="c"># charpi_reference.npz</span>
 $PY scripts/charpi/charpi_reference.py --br_fit sitl --dr_band real --seed 1 \

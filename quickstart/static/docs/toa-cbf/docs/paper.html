@@ -503,7 +503,7 @@ It uses no map, planner or onboard solver.</p>
   <li><span>\(\alpha\)</span><span>share of last step's acceleration kept (motor lag)</span></li>
 </ul>
 <p>\(\mathbf f_{\text{body}}\) is a commanded acceleration, not a velocity. The \(-\mathbf v\) term is a fixed linear damping, which the paper says matches the closed-loop damping of real flight controllers. With \(\kappa = 1\),
-\(\mathbf u = \mathbf R\mathbf f_{\text{body}} - \mathbf v\), so the real acceleration is the command minus 1 s⁻¹ × velocity. A constant \(\mathbf f_{\text{body}}\) is therefore not a constant force: \(\mathbf u\) shrinks as the drone speeds up, and the speed settles near \(\mathbf R\mathbf f_{\text{body}}\) (in m/s, because the gain is 1 s⁻¹; motor lag and drag aside). This damping is software feedback in the command mapping. It is separate from the physical drag \(\mathbf a_{\text{drag}}\) in Eq. (2), where the paper randomizes both a quadratic and a linear drag term.</p>
+\(\mathbf u = \mathbf R\mathbf f_{\text{body}} - \mathbf v\), so the real acceleration is the command minus 1 s⁻¹ × velocity. (\(\mathbf u\) already counts gravity, so the extra \(\mathbf g\) printed in Eq. (2) would count it twice. In the simulator's code that term is only a small random gravity disturbance, and \(\mathbf u = 0\) is hover.) A constant \(\mathbf f_{\text{body}}\) is therefore not a constant force: \(\mathbf u\) shrinks as the drone speeds up, and the speed settles near \(\mathbf R\mathbf f_{\text{body}}\) (in m/s, because the gain is 1 s⁻¹; motor lag and drag aside). This damping is software feedback in the command mapping. It is separate from the physical drag \(\mathbf a_{\text{drag}}\) in Eq. (2), where the paper randomizes both a quadratic and a linear drag term.</p>
 <p>The motor lag rate is 12 s⁻¹, so at 15 Hz:</p>
 <div class="eq plain">\[ \alpha = e^{-12/15} \approx 0.45 \]</div>
 </section>
@@ -871,7 +871,7 @@ The paper does not report k, β or d<sub>act</sub>; these are this repo's defaul
 <!-- ============================================================ -->
 <section id="experiments">
 <div class="sec-h"><span class="num">07</span><h2>Results reported in the paper</h2></div>
-<p class="take">TOA + CBF did best in simulation, most clearly at 9 m/s. On the real F250, 18 of 20 forest flights
+<p class="take">TOA + CBF beat all three rival methods in simulation, most clearly at 9 m/s. In the ablation, TOA alone did 2.5 points better at 3 and 5 m/s. On the real F250, 18 of 20 forest flights
 succeeded and none touched a tree.</p>
 
 <div class="facts">

@@ -169,7 +169,7 @@ window.MathJax = {
     <div class="k">What it does</div>
     <div><p>A Unitree G1 takes a request like “crouch under the table, then sit on the chair” and does it in a home it has never seen, using only its own cameras and onboard computers.</p></div>
     <div class="k">Training data</div>
-    <div><p>Every training example is made in simulation: a motion diffusion model writes the movement, a procedural generator builds the room, a renderer makes the head-camera video. No teleoperation and no scan of the test room.</p></div>
+    <div><p>The training episodes are made in simulation: a motion diffusion model writes the movement (the box push itself is a motion-capture recording), a procedural generator builds the room, a renderer makes the head-camera video. The tracker also trains on LAFAN1 human motion clips. No teleoperation and no scan of the test room.</p></div>
     <div class="k">The stack</div>
     <div><p>A VLM picks the next subtask (~0.5 Hz) → a VLM + diffusion generator turns the RGB image into a 5 s whole-body plan (~3 Hz) → a depth-aware RL tracker follows it on the motors (50 Hz).</p></div>
     <div class="k">Result</div>
@@ -274,7 +274,7 @@ window.MathJax = {
   <table>
     <thead><tr><th>Step</th><th>What happens</th><th>Numbers</th></tr></thead>
     <tbody>
-      <tr><td>1 · Motion</td><td>KIMODO (a motion diffusion model) makes several candidates per segment; forward-kinematics checks reject foot sliding, floor penetration, flying, joint-limit hits.</td><td>SIT: 50,000 made, 77% pass, 25,349 kept</td></tr>
+      <tr><td>1 · Motion</td><td>KIMODO (a motion diffusion model) makes several candidates per segment; forward-kinematics checks reject foot sliding, floor penetration, flying, joint-limit hits.</td><td>SIT: 50,000 made, 77% of them pass all hard checks; 25,349 are used for training, evenly spaced over all 50,000</td></tr>
       <tr><td>2 · Room</td><td>Infinigen builds living rooms, offices, bedrooms (3.5–9.5 m sides, 20–80 objects).</td><td>1,200 → 1,178 finish → 1,000 train, 178 held out</td></tr>
       <tr><td>3 · Place</td><td>Rotate + shift the whole episode (robot path and chair together) until nothing collides.</td><td>pelvis ≥ 0.35 m from furniture</td></tr>
       <tr><td>4 · Render</td><td>Lighting is path-traced once per room and baked into textures, so any fast rasterizer can render it. Fisheye camera matched to the OAK-1W.</td><td>13.2 s → 56–87 ms per frame</td></tr>
@@ -495,7 +495,7 @@ window.MathJax = {
   <div class="eq">
     <div class="eq-label"><b>Eq. 4</b> · per-skill advantage normalization</div>
     \[ \hat A_{i,t}=\frac{A_{i,t}-\mu_{k(i)}}{\sigma_{k(i)}+\varepsilon} \]
-    <p class="read">Each skill has its own critic and its own mean \(\mu_k\) and spread \(\sigma_k\) of advantages. Skills with big rewards (object terms) then cannot drown out locomotion in the shared actor’s gradient.</p>
+    <p class="read">Each skill family (locomotion, push, sit) has its own critic and its own mean \(\mu_k\) and spread \(\sigma_k\) of advantages. Skills with big rewards (object terms) then cannot drown out locomotion in the shared actor’s gradient.</p>
     <div class="ex note">If SIT advantages have \(\sigma=6\) and walking advantages \(\sigma=0.5\), raw SIT gradients are ~12× larger. After dividing by each \(\sigma\), both have spread 1.</div>
   </div>
 

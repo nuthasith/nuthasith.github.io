@@ -474,7 +474,7 @@ footer { font-family: var(--font-display); font-size: 14px; color: var(--muted);
   <div class="eq">
     <div class="tag"><span>Reach the goal (weights 40 and 20)</span></div>
     <div class="math">\[ r_{\text{move}}=(1-g_{xy})\,g_v+g_{xy}\,g_z \qquad r_{\text{stand}}=g_{xy}\,g_h\,g_\psi\,\exp\!\big(-(d_{\text{foot}}+d_{\text{tilt}}+d_q)/3\big) \]</div>
-    <div class="where">All \(g\) are 0/1 switches. \(g_{xy}\): within 0.5 m of the goal. \(g_v\): moving toward it faster than 0.1 m/s without exceeding the speed cap (0.8 m/s on stairs, 2.0 m/s elsewhere). \(g_h, g_\psi\): height within 0.2 m and heading within 0.5 rad. Example: 2 m away, walking at 0.5 m/s toward the goal → \(r_{\text{move}}=1\). Standing still 2 m away → 0.</div>
+    <div class="where">All \(g\) are 0/1 switches. \(g_{xy}\): within 0.5 m of the goal. \(g_v\): moving toward it faster than 0.1 m/s without exceeding the speed cap (0.8 m/s on stairs, 2.0 m/s elsewhere). \(g_z\): on get-up terrains (standing up from the ground), the base is moving toward the goal height faster than 0.1 m/s or is already within 0.2 m of it; on all other terrains it is 1. \(g_h, g_\psi\): height within 0.2 m and heading within 0.5 rad. Example: 2 m away, walking at 0.5 m/s toward the goal → \(r_{\text{move}}=1\). Standing still 2 m away → 0.</div>
   </div>
   <ul class="plain">
     <li><b>Two critics.</b> \(V_m\) values reference-following, \(V_{\text{fs}}\) values goal-reaching. Advantages are normalised separately because the reward scales differ.</li>

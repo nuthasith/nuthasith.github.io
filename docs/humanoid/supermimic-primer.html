@@ -169,7 +169,7 @@ window.MathJax = {
 <header>
   <div class="eyebrow">Primer for newcomers · humanoid whole-body control</div>
   <h1>SuperMimic, world models, and training humanoids</h1>
-  <p class="lede">Four parts, read in order. Most equations have a worked number next to them.</p>
+  <p class="lede">Four parts, read in order. Many equations have a worked number next to them.</p>
 
   <div class="tldr">
     <div class="k">The paper</div>
@@ -869,7 +869,7 @@ window.MathJax = {
       <p>Policies see the world in the robot's own frame. The most common input is <b>projected gravity</b>: the gravity direction expressed in the pelvis frame. It tells the robot how tilted it is.</p>
       <figure style="margin:10px 0">
         <div class="scroll">
-        <svg class="d" viewBox="0 0 540 214" style="min-width:460px" role="img" aria-label="Three torsos tilted 0, 30 and 78 degrees. The z component of projected gravity is minus 1.00, minus 0.87 and minus 0.21. At 78 degrees the tilt error reaches 0.8 and the episode ends.">
+        <svg class="d" viewBox="0 0 540 214" style="min-width:460px" role="img" aria-label="Three torsos tilted 0, 30 and 78 degrees. The z component of projected gravity is minus 1.00, minus 0.87 and minus 0.21. At 78 degrees the tilt error is 0.79, just under the 0.8 limit that ends the episode.">
           <defs>
             <marker id="m43" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk"/></marker>
             <marker id="m43w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="mk-wm"/></marker>
@@ -898,7 +898,7 @@ window.MathJax = {
           <text x="260" y="182" text-anchor="middle" class="b">30°: g<tspan class="sub" dy="3">z</tspan><tspan dy="-3"> = −0.87</tspan></text>
           <text x="260" y="200" text-anchor="middle" class="s">−cos 30°</text>
           <text x="440" y="182" text-anchor="middle" class="b c-sim">78°: g<tspan class="sub" dy="3">z</tspan><tspan dy="-3"> = −0.21</tspan></text>
-          <text x="440" y="200" text-anchor="middle" class="s">tilt error 0.79 → episode ends</text>
+          <text x="440" y="200" text-anchor="middle" class="s">tilt error 0.79 (limit 0.8)</text>
         </svg>
         </div>
         <figcaption><span class="fig-no">Fig 4.3</span>Projected gravity's z part is \(-\cos(\text{tilt})\). SuperMimic ends an episode when this differs from the reference's by more than 0.8, about 78° of tilt for an upright reference.</figcaption>

@@ -570,7 +570,7 @@ python train.py @configs/toa_cbf_charpi.args   <span class="c"># (iii) on our dr
 python train.py @configs/toa_cbf.args --resume runs/toa_cbf/ckpt_025000.pt   <span class="c"># continue a run</span></pre></div>
 
 <h3>The DiffPhys baseline</h3>
-<p>The baseline runs the authors’ unmodified code and hyperparameters. <code>train_all.sh</code> runs DiffPhysDrone’s
+<p>The baseline runs the authors’ code and hyperparameters, unmodified except for the <a href="#install">build fixes</a> that recent PyTorch needs. <code>train_all.sh</code> runs DiffPhysDrone’s
 <code>main_cuda.py</code> with <code>configs/single_agent.args</code> in <code>runs/diffphys/</code>. <code>evaluate.py</code>
 reads its raw checkpoints directly.</p>
 <div class="note"><span class="tag">Baseline checkpoints</span>The baseline script saves only <code>checkpoint0000.pth</code> …
@@ -603,7 +603,7 @@ a one-time compile, not a hang.</p>
 <details class="technical-detail">
 <summary>Compiled and eager rollout timings</summary>
 <p>One 150-step rollout plus backward pass (B = 64): compiled charpi 0.105 s, eager charpi 3.6 s, plain
-<code>env.run</code> 0.015 s. Uncompiled, kernel launches dominate, adding about 4 s per rollout.</p>
+<code>env.run</code> 0.015 s. Uncompiled, kernel launches dominate, adding about 3.5 s per rollout.</p>
 </details>
 
 <h3>Outputs and what to watch</h3>
@@ -959,7 +959,7 @@ rate scale. The defaults are in the <a href="#train-charpi">charpi flag table</a
 <h3 id="sitl">Fly the charpi policy in PX4 SITL + Gazebo</h3>
 <p class="section-lead">The charpi policy also flies in PX4 SITL (software-in-the-loop: the real PX4 firmware
 on a simulated drone) with Gazebo Harmonic, through the same software path as our real drone. On the same
-trials it succeeds as often as in the Python simulation, 3–4 % slower.</p>
+trials it succeeds at least as often as in the Python simulation, 3–4 % slower.</p>
 <div class="dev"><span class="tag">Validation scope</span>This is a second simulator, not a flight test.
 The policy still has not flown on the physical drone.</div>
 <p>A C++ node, <code>toa_nav_node</code> in <code>realflight_ws/src/rl_infer_cpp</code>, runs
@@ -1034,7 +1034,7 @@ Read these before comparing results with the paper or changing loss weights.</p>
 <p>The paper-literal JFA applies Eq. (3), the paper’s JFA update, as printed. Its TOA field is about 10× cheaper to
 compute (<a href="#timings">run times</a>), but it can leak through thin walls.</p>
 <p>The default JFA (<code>jfa_safe</code>) splits each jump into axis-aligned legs and accepts a leg only if every voxel on
-it is free, so it never crosses a wall. A step to a neighbor voxel costs δ, √2δ or √3δ (octile costs). Three passes
+it is free, so it never leaks through a wall. But a diagonal jump around a corner is charged its shorter straight length, so cells behind the corner can come out too short. A step to a neighbor voxel costs δ, √2δ or √3δ (octile costs). Three passes
 plus 8 cleanups take 29–32 iterations; BFS needs about 130.</p>
 <p>Eq. (3) takes the minimum over a dilated 3×3×3 window (neighbors k voxels apart) and adds <span class="eq">k·δ</span>.
 Here k is the jump length in voxels, not the CBF gain. Diagonal steps then cost the same as axis steps (Chebyshev metric).
@@ -1224,7 +1224,7 @@ results</a>, which did not reproduce this advantage on the point mass.</p>
   <tbody>
     <tr><td>Distance</td><td class="n">72.5 % / 2.98</td><td class="n">85 % / 4.66</td><td class="n">67.5 % / 6.37</td><td class="n">57.5 % / 8.02</td></tr>
     <tr><td>TOA</td><td class="n">90 % / 3.23</td><td class="n">90 % / 5.17</td><td class="n">80 % / 7.15</td><td class="n">75 % / 8.58</td></tr>
-    <tr class="best"><td>TOA + CBF (ours)</td><td class="n">87.5 % / 3.43</td><td class="n">87.5 % / 5.21</td><td class="n">85 % / 6.98</td><td class="n">90 % / 8.77</td></tr>
+    <tr class="best"><td>TOA + CBF</td><td class="n">87.5 % / 3.43</td><td class="n">87.5 % / 5.21</td><td class="n">85 % / 6.98</td><td class="n">90 % / 8.77</td></tr>
     <tr><td>p vs. Distance</td><td class="n">0.16</td><td class="n">1.00</td><td class="n">0.11</td><td class="n">0.002</td></tr>
   </tbody>
 </table></div>
@@ -1235,7 +1235,7 @@ results</a>, which did not reproduce this advantage on the point mass.</p>
     <tr><td>EGO-Planner</td><td class="n">51.25</td><td class="n">27.5</td><td class="n">11.25</td><td class="n">5</td></tr>
     <tr><td>Agile</td><td class="n">48.75</td><td class="n">32.5</td><td class="n">16.25</td><td class="n">2.5</td></tr>
     <tr><td>DiffPhys</td><td class="n">62.5</td><td class="n">53.75</td><td class="n">52.5</td><td class="n">41.25</td></tr>
-    <tr class="best"><td>Ours</td><td class="n">67.5</td><td class="n">63.75</td><td class="n">65</td><td class="n">58.75</td></tr>
+    <tr class="best"><td>TOA + CBF</td><td class="n">67.5</td><td class="n">63.75</td><td class="n">65</td><td class="n">58.75</td></tr>
     <tr><td>p vs. DiffPhys</td><td class="n">0.62</td><td class="n">0.26</td><td class="n">0.15</td><td class="n">0.040</td></tr>
   </tbody>
 </table></div>
@@ -1265,7 +1265,7 @@ results</a>, which did not reproduce this advantage on the point mass.</p>
     <tr><td><code>check_install.py</code> render line: a few pixels &gt; 1 % apart (an older version printed <code>max |cuda - torch| = 3.59e+03 m</code>)</td><td>Expected: a few rays tangent to an obstacle flip between hit and miss (<a href="#install">reference values</a>).</td></tr>
     <tr><td><code>test_matches_cuda_extension</code>: <code>quadsim_cuda is aliased to the PyTorch fallback</code></td><td>Something pointed <code>sys.modules["quadsim_cuda"]</code> at <code>toanav.quadsim_torch</code>. <code>toanav/backend.py</code> no longer does; check local changes to <code>backend.py</code> or the tests.</td></tr>
     <tr><td>With <code>--dynamics charpi</code> the first iteration takes about a minute (first log line ~3.2 s/it)</td><td>One-time <code>torch.compile</code> of the 100 Hz loop, not a hang (<a href="#timings">run times</a>).</td></tr>
-    <tr><td>Compile errors, or debugging the charpi loop</td><td><code>--no-charpi_compile</code> runs the loop eagerly: same trajectories within 1e-3 (a GPU test checks this), about 4 s slower per rollout. Off the GPU the loop is never compiled.</td></tr>
+    <tr><td>Compile errors, or debugging the charpi loop</td><td><code>--no-charpi_compile</code> runs the loop eagerly: same trajectories within 1e-3 (a GPU test checks this), about 3.5 s slower per rollout. Off the GPU the loop is never compiled.</td></tr>
     <tr><td><code>Invalid handle. Cannot load symbol cublasLtCreate</code></td><td>A custom cuDNN/CUDA folder in <code>LD_LIBRARY_PATH</code> can override this venv’s CUDA 13 libraries. Run with <code>env -u LD_LIBRARY_PATH -u LD_PRELOAD</code>; <code>run_experiments.sh</code> does this itself.</td></tr>
     <tr><td><code>accessing tensor output of CUDAGraphs that has been overwritten by a subsequent run</code></td><td>Use <code>--no-charpi_compile</code> while debugging. The known cause is fixed; if the error returns after a local change, see <a href="#choices-compile">what to check</a>.</td></tr>
     <tr><td><code>GZ_BR_FIT / --charpi_br_fit='…' is not one of ['real', 'sitl']</code> (or the same for <code>GZ_DR_BAND</code>)</td><td>The environment holds an unsupported value, e.g. one exported for qpg-quad-jax. Valid here: <code>GZ_BR_FIT</code> real | sitl, <code>GZ_DR_BAND</code> narrow | off | real. <code>unset</code> it or pass the flag. Non-numeric <code>GATE_MAX_RATE_*</code> values fail when <code>toanav.charpi</code> is imported.</td></tr>
